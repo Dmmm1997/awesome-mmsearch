@@ -7,6 +7,8 @@
 **Ming Dai**
 
 [![Paper](https://img.shields.io/badge/📄_Paper-PDF-1F3A5F)](Multimodal_Agentic_Search_Survey.pdf)
+[![Project Page](https://img.shields.io/badge/🌐_Project_Page-Website-2D6CB5)](https://dmmm1997.github.io/awesome-mmsearch/)
+[![Interactive Guide](https://img.shields.io/badge/📖_Interactive_Guide-EN%2F中文-7B5CC4)](https://dmmm1997.github.io/awesome-mmsearch/survey_guide.html)
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 ![Papers](https://img.shields.io/badge/Papers-202-B98422)
 ![Updated](https://img.shields.io/badge/Updated-2026.12-2E7D74)
