@@ -1,142 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Seeing to Search, Searching to See — A Survey of Multimodal Agentic Search</title>
-<meta name="description" content="A survey and living paper list of multimodal agentic search: MLLM agents that perceive, seek, verify and cite visual evidence."/>
+<meta name="description" content="A survey and living paper explorer of multimodal agentic search: MLLM agents that decide, look, search, verify and deliver grounded visual evidence."/>
 <link rel="icon" href="assets/logo.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<!-- STICKY GLASS NAVBAR -->
 <header class="bar">
-  <a class="brand" href="#top"><img src="assets/logo.png" alt="Lumi emblem"/><span>Seeing to Search</span></a>
-  <nav>
-    <a href="#overview">Overview</a><a href="#framework">Architecture</a><a href="#taxonomy">Taxonomy</a>
-    <a href="#reading">Reading list</a><a href="#papers">Explorer</a><a href="#results">Results</a><a href="#lessons">Findings</a><a href="#figures">Figures</a><a href="survey_guide.html">Guide</a><a href="#lumi">Lumi</a><a href="#cite">Cite</a>
+  <a class="brand" href="#top">
+    <img src="assets/logo.png" alt="Lumi emblem"/>
+    <span data-i18n="brand">Seeing to Search</span>
+  </a>
+  <nav id="mainNav">
+    <a href="#overview" data-i18n="nav_overview">Overview</a>
+    <a href="#framework" data-i18n="nav_arch">Architecture</a>
+    <a href="#taxonomy" data-i18n="nav_tax">Taxonomy</a>
+    <a href="#reading" data-i18n="nav_reading">Reading</a>
+    <a href="#papers" data-i18n="nav_papers">Explorer</a>
+    <a href="#results" data-i18n="nav_results">Results</a>
+    <a href="#lessons" data-i18n="nav_findings">Findings</a>
+    <a href="#figures" data-i18n="nav_figures">Figures</a>
+    <a href="survey_guide.html" class="nav-guide" data-i18n="nav_guide">Guide ↗</a>
   </nav>
+  <div class="bar-controls">
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+      <span class="theme-ico">🌙</span>
+    </button>
+  </div>
 </header>
 
 <main id="top">
-<!-- TITLE -->
-<section class="title">
-  <div class="title-text">
-    <p class="venue">Survey · November 2026</p>
-    <h1>Seeing to Search, Searching to See</h1>
-    <p class="subtitle">A Survey of Multimodal Agentic Search</p>
-    <p class="authors">Ming Dai</p>
-    <div class="links">
-      <a class="pill dark" href="paper/multimodal-agentic-search.pdf">📄 Paper (PDF)</a>
-      <a class="pill" href="survey_guide.html">📖 Interactive Guide (EN/中文)</a>
-      <a class="pill" href="https://github.com/Dmmm1997/awesome-mmsearch">GitHub paper list</a>
-      <a class="pill" href="#papers">Browse papers</a>
-      <a class="pill" href="#cite">BibTeX</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="hero_eyebrow">SURVEY · NOV 2026 · 200+ PAPERS · L0–L3</span>
+      </div>
+      <h1>
+        <span data-i18n="hero_t1">Seeing to Search,</span><br/>
+        <span class="grad-text" data-i18n="hero_t2">Searching to See</span>
+      </h1>
+      <p class="subtitle" data-i18n="hero_sub">A Survey of Multimodal Agentic Search</p>
+      <p class="authors">
+        <span class="author-name">Ming Dai</span>
+        <span class="sep">·</span>
+        <span data-i18n="hero_meta">Multimodal Agentic Search Survey &amp; Living Repository</span>
+      </p>
+
+      <!-- Interactive 5-stage Agent Loop -->
+      <div class="loop-strip" id="loopStrip" aria-label="Agent loop">
+        <span class="loop-pill" data-stage="decide" style="--sc:#D9A520"><i class="dot"></i><span data-i18n="st_decide">Decide</span></span>
+        <span class="loop-arrow">→</span>
+        <span class="loop-pill" data-stage="look" style="--sc:#1F9D8B"><i class="dot"></i><span data-i18n="st_look">Look</span></span>
+        <span class="loop-arrow">→</span>
+        <span class="loop-pill" data-stage="search" style="--sc:#2563EB"><i class="dot"></i><span data-i18n="st_search">Search</span></span>
+        <span class="loop-arrow">→</span>
+        <span class="loop-pill" data-stage="verify" style="--sc:#7B5CC4"><i class="dot"></i><span data-i18n="st_verify">Verify</span></span>
+        <span class="loop-arrow">→</span>
+        <span class="loop-pill" data-stage="deliver" style="--sc:#C2457A"><i class="dot"></i><span data-i18n="st_deliver">Deliver</span></span>
+      </div>
+      <p class="loop-hint" id="loopHint" data-i18n="loop_default">Hover a stage to inspect the decide–look–search–verify–deliver evidence loop.</p>
+
+      <div class="links">
+        <a class="pill primary" href="paper/multimodal-agentic-search.pdf">
+          <span>📄</span><span data-i18n="btn_paper">Read Paper (PDF)</span>
+        </a>
+        <a class="pill accent" href="survey_guide.html">
+          <span>✨</span><span data-i18n="btn_guide">Interactive Guide</span>
+        </a>
+        <a class="pill" href="https://github.com/Dmmm1997/awesome-mmsearch" target="_blank" rel="noopener">
+          <span>★</span><span data-i18n="btn_github">GitHub List</span>
+        </a>
+        <a class="pill" href="#papers" data-i18n="btn_explore">Paper Explorer</a>
+        <a class="pill" href="#cite" data-i18n="btn_cite">BibTeX</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mascot-stage">
+        <div class="orbit orbit-1" aria-hidden="true"></div>
+        <div class="orbit orbit-2" aria-hidden="true"></div>
+        <div class="mascot-glow" aria-hidden="true"></div>
+        <img src="assets/mascot/lumi_explorer.png" alt="Lumi the owl exploring with a magnifier" class="hero-lumi"/>
+        <div class="float-badge fb-top">
+          <span class="fb-k">AUTONOMY</span>
+          <span class="fb-v">L0 → L3</span>
+        </div>
+        <div class="float-badge fb-bot">
+          <span class="fb-k" data-i18n="fb_bottleneck">ROOT BOTTLENECK</span>
+          <span class="fb-v" data-i18n="fb_credit">Evidence Credit</span>
+        </div>
+      </div>
     </div>
   </div>
-  <figure class="title-mascot"><img src="assets/mascot/lumi_explorer.png" alt="Lumi the owl exploring with a magnifier"/></figure>
+
+  <!-- KPI STRIP -->
+  <div class="stats-strip reveal">
+    <div class="stat-card">
+      <b data-count="202">202</b>
+      <span data-i18n="stat_core">Core Surveyed Works</span>
+    </div>
+    <div class="stat-card">
+      <b data-count="622">622</b>
+      <span data-i18n="stat_total">Indexed Papers</span>
+    </div>
+    <div class="stat-card">
+      <b data-count="5">5</b>
+      <span data-i18n="stat_lenses">Capability Perspectives</span>
+    </div>
+    <div class="stat-card">
+      <b>L0–L3</b>
+      <span data-i18n="stat_levels">Autonomy Ladder</span>
+    </div>
+    <div class="stat-card">
+      <b>4–75 pt</b>
+      <span data-i18n="stat_harness">Harness Leverage</span>
+    </div>
+  </div>
 </section>
 
+<!-- ABSTRACT & 5 CORE CLAIMS -->
+<section id="overview" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_overview">01 · OVERVIEW</span>
+    <h2 data-i18n="h_overview">At a Glance</h2>
+  </div>
 
+  <div class="abstract-card">
+    <div class="abstract-tag" data-i18n="abs_label">TL;DR ABSTRACT</div>
+    <p class="abstract" data-i18n-html="abstract_body"></p>
+  </div>
 
-<!-- ABSTRACT / OVERVIEW -->
-<section id="overview" class="block">
-  <h2>Abstract</h2>
-  <p class="abstract">Many questions can only be answered by looking: where a photo was taken, whether a chart supports a claim, what changed between two frames. <em>Multimodal agentic search</em> agents answer them by alternating perception and retrieval over many steps, cropping the region that matters, searching with it, checking what comes back, and citing the image that settles the answer. The field has grown from prompted tool pipelines over entity-lookup VQA into reinforcement-trained agents that browse the open web, navigate long videos and document collections, and write evidence-citing reports. This survey reviews more than two hundred such systems, benchmarks and analyses released through November 2026. We formalize the task as a decide–look–search–verify–deliver loop over an evidence memory, grade systems by search autonomy (from single retrieval, L0, to stateful research, L3), and organize the field by where capability comes from: what the runtime <b>harness</b> supplies, what <b>data</b> and <b>training</b> build into the weights, how <b>evaluation</b> certifies the result, and what <b>applications</b> demand. Reading within-paper controlled comparisons rather than leaderboards, we argue five points. The harness sets the ceiling and training decides how close a policy gets: with weights fixed, harness changes move accuracy by 4 to 75 points, whereas outcome-only RL over a strong supervised start moves it by −2.5 to +3.4, so reported numbers describe model–harness pairs. Task structure matters more than the RL algorithm: supervised data instill visual search behavior, reinforcement learning mostly calibrates it, and median controlled gains from data construction are several times those from optimizer swaps. Task difficulty is a property of the task, the policy and the searchable world together, so training worlds must grow with their tasks. Most agents use vision once to name an entity and then reason in text, a <em>look-once-then-read</em> pattern sustained jointly by shortcut-solvable tasks, answer-only rewards and harness defaults; lookup suites such as MMSearch are near saturation while open agents still trail humans on visual-native browsing. Behind all of these lies an <em>evidence-credit problem</em>: data, rewards and benchmarks credit the final answer but rarely the visual evidence that should support it. We close with testable open problems aimed at agents whose answers are verifiably grounded in what they see.</p>
-  <figure class="fig"><img src="assets/fig/fig0_cover.png" alt="Stages of multimodal agentic search"/><figcaption>The stages of multimodal agentic search, from retrieving once with a fixed query to agents whose answers are grounded in the visual evidence they cite.</figcaption></figure>
-  <figure class="fig"><img src="assets/fig/fig1_overview.png" alt="Overview"/><figcaption><b>Figure 1.</b> Capability is <em>built</em> into the model through data and training and <em>harnessed</em> through the runtime system; evaluation measures it and applications instantiate it.</figcaption></figure>
+  <div class="claims-grid" id="claimsGrid"></div>
+
+  <div class="fig-stack">
+    <figure class="fig zoomable" data-fig="assets/fig/fig0_cover.png">
+      <div class="fig-plate"><img src="assets/fig/fig0_cover.png" alt="Stages of multimodal agentic search"/></div>
+      <figcaption data-i18n-html="cap_cover"></figcaption>
+    </figure>
+    <figure class="fig zoomable" data-fig="assets/fig/fig1_overview.png">
+      <div class="fig-plate"><img src="assets/fig/fig1_overview.png" alt="Overview"/></div>
+      <figcaption data-i18n-html="cap_fig1"></figcaption>
+    </figure>
+  </div>
 </section>
 
-<section id="framework" class="block">
-  <h2>Architecture and paradigms</h2>
-  <figure class="fig"><img src="assets/fig/fig_arch.png" alt="Unified architecture"/><figcaption><b>Figure 3.</b> Unified architecture: the agent loop at inference and the pipeline that produces the policy.</figcaption></figure>
-  <figure class="fig"><img src="assets/fig/fig_paradigms.png" alt="Control-flow paradigms"/><figcaption><b>Figure 5.</b> Control-flow paradigms, ordered from fixed to adaptive.</figcaption></figure>
+<!-- ARCHITECTURE & PARADIGMS -->
+<section id="framework" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_arch">02 · SYSTEM &amp; CONTROL FLOW</span>
+    <h2 data-i18n="h_arch">Architecture &amp; Paradigms</h2>
+    <p class="lead" data-i18n="lead_arch">How runtime harnesses orchestrate perception, search, visual memory and verification — and how policies are trained to operate inside them.</p>
+  </div>
+  <figure class="fig zoomable" data-fig="assets/fig/fig_arch.png">
+    <div class="fig-plate"><img src="assets/fig/fig_arch.png" alt="Unified architecture" loading="lazy"/></div>
+    <figcaption data-i18n-html="cap_fig3"></figcaption>
+  </figure>
+  <figure class="fig zoomable" data-fig="assets/fig/fig_paradigms.png">
+    <div class="fig-plate"><img src="assets/fig/fig_paradigms.png" alt="Control-flow paradigms" loading="lazy"/></div>
+    <figcaption data-i18n-html="cap_fig5"></figcaption>
+  </figure>
 </section>
 
 <!-- TAXONOMY -->
-<section id="taxonomy" class="block">
-  <h2>Taxonomy</h2>
-  <figure class="fig"><img src="assets/fig/fig_tree.png" alt="Evolutionary tree"/><figcaption><b>Figure 2.</b> Evolutionary tree of multimodal agentic search.</figcaption></figure>
-  <figure class="fig"><img src="assets/fig/fig_taxmap.png" alt="Taxonomy"/><figcaption><b>Figure 4.</b> Taxonomy of multimodal agentic search by perspective and topic.</figcaption></figure>
+<section id="taxonomy" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_tax">03 · LANDSCAPE &amp; TAXONOMY</span>
+    <h2 data-i18n="h_tax">Evolution &amp; Taxonomy</h2>
+    <p class="lead" data-i18n="lead_tax">Tracing the field from prompted entity-lookup pipelines to long-horizon visual browsers and evidence-grounded report generators.</p>
+  </div>
+  <figure class="fig zoomable" data-fig="assets/fig/fig_tree.png">
+    <div class="fig-plate"><img src="assets/fig/fig_tree.png" alt="Evolutionary tree" loading="lazy"/></div>
+    <figcaption data-i18n-html="cap_fig2"></figcaption>
+  </figure>
+  <figure class="fig zoomable" data-fig="assets/fig/fig_taxmap.png">
+    <div class="fig-plate"><img src="assets/fig/fig_taxmap.png" alt="Taxonomy" loading="lazy"/></div>
+    <figcaption data-i18n-html="cap_fig4"></figcaption>
+  </figure>
 </section>
 
 <!-- READING LIST -->
-<section id="reading" class="block">
-  <h2>Reading list</h2>
-  <p class="lead">Representative works grouped by perspective and topic, mirroring the taxonomy. Each work appears once, under its primary contribution.</p>
+<section id="reading" class="block reveal">
+  <div class="sec-head sec-head-row">
+    <div>
+      <span class="sec-kicker" data-i18n="kicker_reading">04 · CURATED SYLLABUS</span>
+      <h2 data-i18n="h_reading">Reading List</h2>
+      <p class="lead" data-i18n="lead_reading">Representative works grouped by perspective and topic, mirroring the taxonomy. Each work appears once under its primary contribution.</p>
+    </div>
+    <button type="button" class="pill sm" id="toggleAllRl" data-i18n="btn_expand_all">Expand all</button>
+  </div>
   <div id="rlist"></div>
 </section>
 
-<!-- PAPERS -->
-<section id="papers" class="block">
-  <h2>Paper explorer</h2>
+<!-- PAPER EXPLORER -->
+<section id="papers" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_papers">05 · INTERACTIVE DATABASE</span>
+    <h2 data-i18n="h_papers">Paper Explorer</h2>
+    <p class="lead" data-i18n="lead_papers">Search and filter 622 surveyed and adjacent works by keyword, lifecycle branch, modality, and training recipe. Click any row for full metadata.</p>
+  </div>
+
   <div class="filters">
-    <input id="q" type="search" placeholder="Search by name, title or idea (e.g. crop, video, reward, BrowseComp)…"/>
+    <div class="search-wrap">
+      <span class="search-ico" aria-hidden="true">⌕</span>
+      <input id="q" type="search" data-i18n-placeholder="search_ph" placeholder="Search by name, title or idea (e.g. crop, video, reward, BrowseComp)…"/>
+    </div>
     <div class="row">
-      <select id="relSel"><option value="core">Core works</option><option value="adjacent">Related works</option><option value="all">All (622)</option></select>
-      <select id="secSel"><option value="">All branches</option></select>
-      <select id="modSel"><option value="">Any modality</option><option>image</option><option>video</option><option>document</option><option>chart</option><option>screenshot</option><option>audio</option><option>omni</option></select>
-      <select id="trainSel"><option value="">Any training</option><option value="prompt">Training-free</option><option value="sft">SFT</option><option value="rl">RL</option><option value="sft+rl">SFT+RL</option><option value="merge">Merging</option><option value="n/a">Benchmark / analysis</option></select>
-      <select id="sortSel"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A–Z</option></select>
+      <select id="relSel">
+        <option value="core" data-i18n="opt_core">Core works</option>
+        <option value="adjacent" data-i18n="opt_adj">Related works</option>
+        <option value="all" data-i18n="opt_all">All (622)</option>
+      </select>
+      <select id="secSel"><option value="" data-i18n="opt_branch">All branches</option></select>
+      <select id="modSel">
+        <option value="" data-i18n="opt_mod">Any modality</option>
+        <option>image</option><option>video</option><option>document</option>
+        <option>chart</option><option>screenshot</option><option>audio</option><option>omni</option>
+      </select>
+      <select id="trainSel">
+        <option value="" data-i18n="opt_train">Any training</option>
+        <option value="prompt" data-i18n="tr_prompt">Training-free</option>
+        <option value="sft">SFT</option>
+        <option value="rl">RL</option>
+        <option value="sft+rl">SFT+RL</option>
+        <option value="merge" data-i18n="tr_merge">Merging</option>
+        <option value="n/a" data-i18n="tr_na">Benchmark / analysis</option>
+      </select>
+      <select id="sortSel">
+        <option value="new" data-i18n="sort_new">Newest</option>
+        <option value="old" data-i18n="sort_old">Oldest</option>
+        <option value="az">A–Z</option>
+      </select>
       <span class="count" id="count"></span>
     </div>
   </div>
-  <table class="plist" id="plist"><thead><tr><th>Date</th><th>Work</th><th>Key idea</th><th>Branch</th><th>Lvl</th><th>Train</th><th></th></tr></thead><tbody></tbody></table>
-  <button class="pill more" id="moreBtn">Show more</button>
+
+  <div class="table-card">
+    <table class="plist" id="plist">
+      <thead>
+        <tr>
+          <th data-i18n="th_date">Date</th>
+          <th data-i18n="th_work">Work</th>
+          <th data-i18n="th_idea">Key idea</th>
+          <th data-i18n="th_branch">Branch</th>
+          <th data-i18n="th_lvl">Lvl</th>
+          <th data-i18n="th_train">Train</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <button type="button" class="pill more" id="moreBtn" data-i18n="btn_more">Show more</button>
 </section>
 
-<!-- RESULTS -->
-<section id="results" class="block">
-  <h2>Reported results of open agents</h2>
-  <p class="lead">Scores as reported in each paper. Harnesses, budgets, judges and search engines differ, so this is not a controlled comparison (Paper §8.3). Click a header to sort. The best value per column is underlined.</p>
+<!-- RESULTS / LEADERBOARD -->
+<section id="results" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_results">06 · REPORTED SCORES</span>
+    <h2 data-i18n="h_results">Reported Results of Open Agents</h2>
+    <p class="lead" data-i18n="lead_results">Scores as reported in each paper. Harnesses, budgets, judges and search engines differ, so this is not a controlled comparison (Paper §8). Click any header to sort; best per column is highlighted.</p>
+  </div>
   <div class="tablewrap"><table id="lb"></table></div>
-  <figure class="fig"><img src="assets/fig/fig_bench.png" alt="Benchmark genealogy"/><figcaption><b>Benchmark genealogy.</b> The focus shifts from finding a fact to certifying that vision was needed and that claims are grounded.</figcaption></figure>
+  <figure class="fig zoomable" data-fig="assets/fig/fig_bench.png">
+    <div class="fig-plate"><img src="assets/fig/fig_bench.png" alt="Benchmark genealogy" loading="lazy"/></div>
+    <figcaption data-i18n-html="cap_bench"></figcaption>
+  </figure>
 </section>
 
-<!-- LESSONS -->
-<section id="lessons" class="block">
-  <h2>Findings</h2>
-  <figure class="fig"><img src="assets/fig/fig_saturation.png" alt="Benchmark saturation"/><figcaption>Best reported open-agent scores on first- and second-generation benchmarks.</figcaption></figure>
-  <figure class="fig"><img src="assets/fig/fig_leverage.png" alt="Leverage hierarchy"/><figcaption>Within-paper controlled gains grouped by the layer of the intervention.</figcaption></figure>
+<!-- FINDINGS & 10 EMPIRICAL TAKEAWAYS -->
+<section id="lessons" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_findings">07 · CONTROLLED INSIGHTS</span>
+    <h2 data-i18n="h_findings">Key Findings &amp; Empirical Regularities</h2>
+    <p class="lead" data-i18n="lead_findings">Ten empirical patterns distilled from within-paper controlled ablations rather than raw leaderboard numbers.</p>
+  </div>
+
+  <div class="two">
+    <figure class="fig zoomable" data-fig="assets/fig/fig_saturation.png">
+      <div class="fig-plate"><img src="assets/fig/fig_saturation.png" alt="Benchmark saturation" loading="lazy"/></div>
+      <figcaption data-i18n="cap_sat">Best reported open-agent scores on first- and second-generation benchmarks.</figcaption>
+    </figure>
+    <figure class="fig zoomable" data-fig="assets/fig/fig_leverage.png">
+      <div class="fig-plate"><img src="assets/fig/fig_leverage.png" alt="Leverage hierarchy" loading="lazy"/></div>
+      <figcaption data-i18n="cap_lev">Within-paper controlled gains grouped by the layer of the intervention.</figcaption>
+    </figure>
+  </div>
+
+  <ol class="lessons" id="lessonList"></ol>
 </section>
 
-<!-- FIGURES -->
-<section id="figures" class="block">
-  <h2>Figures</h2>
-  <p class="lead">Click any figure to inspect full size or download a high-resolution PNG.</p>
+<!-- FIGURES GALLERY -->
+<section id="figures" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_figures">08 · VISUAL ASSETS</span>
+    <h2 data-i18n="h_figures">Figure Gallery</h2>
+    <p class="lead" data-i18n="lead_figures">Click any figure to inspect full size or download a high-resolution PNG.</p>
+  </div>
   <div class="gallery" id="gallery"></div>
 </section>
 
-<!-- LUMI -->
-<section id="lumi" class="block">
-  <h2>Meet Lumi</h2>
-  <p class="lead">Lumi is the project's owl. One eye is a magnifier (<em>search</em>) and the other a camera aperture (<em>perception</em>). Lumi appears throughout the project in poses that mirror the stages of multimodal agentic search.</p>
+<!-- MEET LUMI -->
+<section id="lumi" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_lumi">09 · MASCOT</span>
+    <h2 data-i18n="h_lumi">Meet Lumi</h2>
+    <p class="lead" data-i18n-html="lead_lumi"></p>
+  </div>
   <div class="mascots" id="mascots"></div>
 </section>
 
-<!-- CITE -->
-<section id="cite" class="block">
-  <h2>Citation</h2>
-<pre id="bib">@article{dai2026mmsearch,
+<!-- CITATION -->
+<section id="cite" class="block reveal">
+  <div class="sec-head">
+    <span class="sec-kicker" data-i18n="kicker_cite">10 · CITATION</span>
+    <h2 data-i18n="h_cite">Citation</h2>
+  </div>
+  <div class="bib-card">
+    <div class="bib-bar">
+      <span class="bib-lang">BibTeX</span>
+      <button type="button" class="pill sm" id="copyBib" data-i18n="btn_copy">Copy BibTeX</button>
+    </div>
+    <pre id="bib">@article{dai2026mmsearch,
   title   = {Seeing to Search, Searching to See: A Survey of Multimodal Agentic Search},
   author  = {Dai, Ming},
   journal = {Technical Report},
-  year    = {2026}
+  year    = {2026},
+  url     = {https://github.com/Dmmm1997/awesome-mmsearch}
 }</pre>
-  <button class="pill" id="copyBib">Copy BibTeX</button>
+  </div>
 </section>
+
 </main>
 
 <footer>
-  <img src="assets/mascot/lumi_wave.png" alt=""/>
-  <p>Seeing to Search, Searching to See · Ming Dai · Updated 2026-12</p>
-  <p class="dim">Paper list and data CC BY 4.0. Reported numbers are quoted from the original papers.</p>
+  <img src="assets/mascot/lumi_wave.png" alt="Lumi waving"/>
+  <p data-i18n="footer_main">Seeing to Search, Searching to See · Ming Dai · Updated 2026-12</p>
+  <p class="dim" data-i18n="footer_sub">Paper list and metadata CC BY 4.0 · Reported numbers are quoted from the original papers.</p>
 </footer>
 
-<div class="modal" id="modal"><div class="card"><button class="x" id="modalX" aria-label="close">×</button><div id="modalBody"></div></div></div>
+<!-- LIGHTBOX / PAPER MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <button type="button" class="x" id="modalX" aria-label="Close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
 
 <script src="assets/data.js"></script>
 <script src="assets/leaderboard.js"></script>
