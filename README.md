@@ -10,7 +10,6 @@
 [![Project Page](https://img.shields.io/badge/🌐_Project_Page-Website-2D6CB5?style=flat-square)](https://dmmm1997.github.io/awesome-mmsearch/)
 [![Interactive Guide](https://img.shields.io/badge/📖_Interactive_Guide-EN%2F中文-7B5CC4?style=flat-square)](https://dmmm1997.github.io/awesome-mmsearch/survey_guide.html)
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Papers](https://img.shields.io/badge/Papers-201-B98422?style=flat-square)
 ![Updated](https://img.shields.io/badge/Updated-2026.12-2E7D74?style=flat-square)
 
 </div>
@@ -19,7 +18,7 @@ This repository accompanies our survey on **multimodal agentic search**, in whic
 
 ## 📢 News
 
-- **2026.12**: We release the survey and the curated paper list (201 papers).
+- **2026.12**: We release the survey and the curated paper list.
 
 ## 📑 Contents
 
@@ -80,7 +79,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 ### 🧭 Harness Design
 
 #### Control Flow & Orchestration
-*Pipelines, routers, ReAct, typed multi-agent and hierarchical orchestration · 16 papers*
+*Pipelines, routers, ReAct, typed multi-agent and hierarchical orchestration.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -102,7 +101,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**AVIS**](https://arxiv.org/abs/2306.08129): Autonomous Visual Information Seeking with Large Language Model Agent | <img src="https://img.shields.io/badge/NeurIPS-2023-1F3A5F?style=flat-square&labelColor=334155" height="18" alt="NeurIPS 2023"> | <a href="https://arxiv.org/pdf/2306.08129"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a> |
 
 #### Action Space & Tools
-*Tool kits, crop-as-query, learned retrievers, domain tools · 6 papers*
+*Tool kits, crop-as-query, learned retrievers, domain tools.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -114,7 +113,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**RIR**](https://arxiv.org/abs/2405.18740) — Reverse Image Retrieval Cues Parametric Memory in Multimodal LLMs | <img src="https://img.shields.io/badge/arXiv-24.05-64748B?style=flat-square&labelColor=475569" height="18" alt="arXiv 2024.05"> | <a href="https://arxiv.org/pdf/2405.18740"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a>&nbsp;<a href="https://github.com/mi92/reverse-image-rag"><img src="https://img.shields.io/badge/Code-24292F?style=flat-square&logo=github&logoColor=white" height="18" alt="Code"></a> |
 
 #### Observation & Visual State
-*Screenshots, folding, addressable images, evidence ledgers and graphs · 12 papers*
+*Screenshots, folding, addressable images, evidence ledgers and graphs.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -134,7 +133,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 ### 🗂️ Data Construction
 
 #### Task Synthesis & Shortcuts
-*Obfuscation, graph difficulty, evidence necessity, hardening · 12 papers*
+*Obfuscation, graph difficulty, evidence necessity, hardening.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -152,7 +151,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**WebWatcher**](https://arxiv.org/abs/2508.05748): Breaking New Frontiers of Vision-Language Deep Research Agent | <img src="https://img.shields.io/badge/ICLR-2026-3B4E8A?style=flat-square&labelColor=334155" height="18" alt="ICLR 2026"> | <a href="https://arxiv.org/pdf/2508.05748"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a>&nbsp;<a href="https://github.com/Alibaba-NLP/WebAgent"><img src="https://img.shields.io/badge/Code-24292F?style=flat-square&logo=github&logoColor=white" height="18" alt="Code"></a> |
 
 #### Adaptive Data & Environments
-*Self-evolving data, offline engines, simulators · 5 papers*
+*Self-evolving data, offline engines, simulators.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -163,7 +162,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**DocArena**](https://arxiv.org/abs/2606.26122): Turning Raw Documents into Controllable Training Environments for Document Search Agents | <img src="https://img.shields.io/badge/arXiv-26.06-64748B?style=flat-square&labelColor=475569" height="18" alt="arXiv 2026.06"> | <a href="https://arxiv.org/pdf/2606.26122"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a> |
 
 #### Recursive Self-Improvement
-*Self-play, world expansion and self-improving loops that regenerate tasks, evidence or tools as the policy improves · 12 papers*
+*Self-play, world expansion and self-improving loops that regenerate tasks, evidence or tools as the policy improves.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -183,7 +182,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 ### 🎯 Training Paradigms
 
 #### Cold Start, SFT & Merging
-*Teacher distillation, mid-training, merging · 5 papers*
+*Teacher distillation, mid-training, merging.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -194,7 +193,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**DeepMMSearch-R1**](https://arxiv.org/abs/2510.12801): Empowering Multimodal LLMs in Multimodal Web Search | <img src="https://img.shields.io/badge/arXiv-25.10-64748B?style=flat-square&labelColor=475569" height="18" alt="arXiv 2025.10"> | <a href="https://arxiv.org/pdf/2510.12801"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a> |
 
 #### RL Recipes & Stability
-*GRPO-family optimizers, collapse modes, fatal rollouts · 13 papers*
+*GRPO-family optimizers, collapse modes, fatal rollouts.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -213,7 +212,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**SearchExpert**](https://arxiv.org/abs/2505.18831) — Enhancing LLMs' Reasoning-Intensive Multimedia Search Capabilities through Fine-Tuning and Reinforcement Learning | <img src="https://img.shields.io/badge/arXiv-25.05-64748B?style=flat-square&labelColor=475569" height="18" alt="arXiv 2025.05"> | <a href="https://arxiv.org/pdf/2505.18831"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a> |
 
 #### Reward & Credit Assignment
-*Process, verification and perceptual rewards; tool, evidence and turn credit · 15 papers*
+*Process, verification and perceptual rewards; tool, evidence and turn credit.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -234,7 +233,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**Med-RwR**](https://arxiv.org/abs/2510.18303) — Proactive Reasoning-with-Retrieval Framework for Medical Multimodal Large Language Models | <img src="https://img.shields.io/badge/arXiv-25.10-64748B?style=flat-square&labelColor=475569" height="18" alt="arXiv 2025.10"> | <a href="https://arxiv.org/pdf/2510.18303"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a>&nbsp;<a href="https://github.com/xmed-lab/Med-RwR"><img src="https://img.shields.io/badge/Code-24292F?style=flat-square&logo=github&logoColor=white" height="18" alt="Code"></a> |
 
 #### Distillation & Efficiency
-*On-policy distillation, calibrated and cheap search · 3 papers*
+*On-policy distillation, calibrated and cheap search.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -245,7 +244,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 ### ⚖️ Evaluation & Trust
 
 #### Benchmarks: Lookup, Browsing
-*Entity lookup to visual-native browsing · 33 papers*
+*Entity lookup to visual-native browsing.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -284,7 +283,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**MMInA**](https://arxiv.org/abs/2404.09992): Benchmarking Multihop Multimodal Internet Agents | <img src="https://img.shields.io/badge/ACL_Findings-2025-965D82?style=flat-square&labelColor=334155" height="18" alt="ACL Findings 2025"> | <a href="https://arxiv.org/pdf/2404.09992"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a>&nbsp;<a href="https://github.com/shulin16/MMInA"><img src="https://img.shields.io/badge/Code-24292F?style=flat-square&logo=github&logoColor=white" height="18" alt="Code"></a> |
 
 #### Benchmarks: Process, Reports
-*Process, evidence-level and report evaluation · 14 papers*
+*Process, evidence-level and report evaluation.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -304,7 +303,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**MMDR-Bench**](https://arxiv.org/abs/2601.12346) — MMDeepResearch-Bench: A Benchmark for Multimodal Deep Research Agents | <img src="https://img.shields.io/badge/arXiv-26.01-64748B?style=flat-square&labelColor=475569" height="18" alt="arXiv 2026.01"> | <a href="https://arxiv.org/pdf/2601.12346"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a> |
 
 #### Verification & Citation
-*Audits, verifier loops, visual citation, source-figure provenance · 13 papers*
+*Audits, verifier loops, visual citation, source-figure provenance.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -323,7 +322,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**Multimodal DeepResearcher**](https://arxiv.org/abs/2506.02454): Generating Text-Chart Interleaved Reports From Scratch with Agentic Framework | <img src="https://img.shields.io/badge/AAAI-2026-8A5E2B?style=flat-square&labelColor=334155" height="18" alt="AAAI 2026"> | <a href="https://arxiv.org/pdf/2506.02454"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a> |
 
 #### Safety, Security & Privacy
-*Injection, red-teaming, forensics, location leakage · 4 papers*
+*Injection, red-teaming, forensics, location leakage.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -335,7 +334,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 ### 🧩 Applications
 
 #### Video
-*Within-video and open-web video research · 10 papers*
+*Within-video and open-web video research.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -351,7 +350,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**FALCONEye**](https://arxiv.org/abs/2503.19850): Finding Answers and Localizing Content in ONE-hour-long videos with multi-modal LLMs | <img src="https://img.shields.io/badge/WACV-2026-2A6F4E?style=flat-square&labelColor=334155" height="18" alt="WACV 2026"> | <a href="https://arxiv.org/pdf/2503.19850"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a>&nbsp;<a href="https://cplou99.github.io/FALCONEye/"><img src="https://img.shields.io/badge/Project-2E7D74?style=flat-square" height="18" alt="Project"></a> |
 
 #### Documents & Workspaces
-*Visually rich documents and omni-modal file workspaces · 12 papers*
+*Visually rich documents and omni-modal file workspaces.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -369,7 +368,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**ViDoRAG**](https://arxiv.org/abs/2502.18017): Visual Document Retrieval-Augmented Generation via Dynamic Iterative Reasoning Agents | <img src="https://img.shields.io/badge/EMNLP-2025-7A3E65?style=flat-square&labelColor=334155" height="18" alt="EMNLP 2025"> | <a href="https://arxiv.org/pdf/2502.18017"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a>&nbsp;<a href="https://github.com/Alibaba-NLP/ViDoRAG"><img src="https://img.shields.io/badge/Code-24292F?style=flat-square&logo=github&logoColor=white" height="18" alt="Code"></a> |
 
 #### Search for Generation
-*Image and 3D generation grounded by search · 9 papers*
+*Image and 3D generation grounded by search.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
@@ -384,7 +383,7 @@ Papers are organized by the five perspectives of the survey and by topic, newest
 | [**ORIG**](https://arxiv.org/abs/2510.22521) — Open Multimodal Retrieval-Augmented Factual Image Generation | <img src="https://img.shields.io/badge/ACM_MM-2026-8A5E2B?style=flat-square&labelColor=334155" height="18" alt="ACM MM 2026"> | <a href="https://arxiv.org/pdf/2510.22521"><img src="https://img.shields.io/badge/PDF-B31B1B?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a>&nbsp;<a href="https://tyangjn.github.io/orig.github.io/"><img src="https://img.shields.io/badge/Project-2E7D74?style=flat-square" height="18" alt="Project"></a> |
 
 #### Vertical Domains
-*Geolocation, medicine, forensics, commerce · 7 papers*
+*Geolocation, medicine, forensics, commerce.*
 
 | Paper | Venue | Links |
 | :--- | :---: | :--- |
