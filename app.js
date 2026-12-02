@@ -1,7 +1,6 @@
 (function(){
 const P = window.MAS_PAPERS || [];
 const LB = window.MAS_LEADERBOARD || [];
-const TAX = window.MAS_TAX || {};
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
@@ -14,61 +13,115 @@ const COL = {Acquire:'#C9961A',Localize:'#1F9D8B',Persist:'#5B6B8C',Verify:'#7B5
 const root = b => b.split(' · ')[0];
 
 /* ==========================================================================
-   BILINGUAL DICTIONARY (EN / ZH)
+   BILINGUAL DICTIONARY (EN / ZH) — EDITORIAL PROSE PAIRED WITH EVERY FIGURE
    ========================================================================== */
 const I18N = {
   en: {
     brand: 'Seeing to Search',
-    nav_overview: 'Overview', nav_arch: 'Architecture', nav_tax: 'Taxonomy',
-    nav_reading: 'Reading', nav_papers: 'Explorer', nav_results: 'Results',
-    nav_findings: 'Findings', nav_figures: 'Figures', nav_guide: 'Guide ↗',
+    nav_overview: 'Overview', nav_arch: 'Framework', nav_tax: 'Taxonomy',
+    nav_findings: 'Findings', nav_explorer: 'Papers & Benchmarks', nav_cite: 'Cite', nav_guide: 'Interactive Guide ↗',
     hero_eyebrow: 'SURVEY · NOV 2026 · 200+ PAPERS · L0–L3',
     hero_t1: 'Seeing to Search,', hero_t2: 'Searching to See',
     hero_sub: 'A Survey of Multimodal Agentic Search',
     hero_meta: 'Multimodal Agentic Search Survey & Living Repository',
     st_decide: 'Decide', st_look: 'Look', st_search: 'Search', st_verify: 'Verify', st_deliver: 'Deliver',
-    loop_default: 'Hover a stage to inspect the decide–look–search–verify–deliver evidence loop.',
     loop_stages: {
-      decide: 'Decide: judge knowledge boundaries, plan sub-queries, and choose whether vision or web search is needed.',
-      look: 'Look: crop, zoom, and inspect fine-grained pixels, video keyframes, or document regions before querying.',
-      search: 'Search: execute cross-modal web, reverse-image, document, or video retrieval and navigate returned pages.',
-      verify: 'Verify: cross-check new observations against addressable visual memory and reject shortcuts or contradictions.',
-      deliver: 'Deliver: synthesize concise answers, illustrated reports, or generated visuals with verifiable visual citations.'
+      decide: 'Decide — judge knowledge boundaries, plan sub-queries, and decide whether visual inspection or web retrieval is required.',
+      look: 'Look — crop, zoom, and localize key pixels, video frames, or document regions before querying the external world.',
+      search: 'Search — issue cross-modal web, reverse-image, document, or video queries and navigate returned pages over multiple hops.',
+      verify: 'Verify — cross-check new observations against addressable visual memory and reject shortcuts or conflicting claims.',
+      deliver: 'Deliver — synthesize answers, illustrated reports, or generated visuals with verifiable visual citations.'
     },
     btn_paper: 'Read Paper (PDF)', btn_guide: 'Interactive Guide', btn_github: 'GitHub List',
     btn_explore: 'Paper Explorer', btn_cite: 'BibTeX',
     fb_bottleneck: 'ROOT BOTTLENECK', fb_credit: 'Evidence Credit',
-    stat_core: 'Core Surveyed Works', stat_total: 'Indexed Papers', stat_lenses: 'Capability Perspectives',
+    stat_core: 'Core Surveyed Works', stat_total: 'Indexed Papers', stat_lenses: 'Capability Lenses',
     stat_levels: 'Autonomy Ladder', stat_harness: 'Harness Leverage',
 
-    kicker_overview: '01 · OVERVIEW', h_overview: 'At a Glance', abs_label: 'TL;DR ABSTRACT',
-    abstract_body: '<em>Multimodal agentic search</em> equips MLLMs to answer vision-dependent questions by alternating perception and retrieval over many steps—cropping key regions, searching the open web or documents, checking what comes back against memory, and citing visual evidence. Reviewing 200+ works through November 2026, we formulate a <b>decide–look–search–verify–deliver</b> loop across four autonomy levels (<b>L0–L3</b>) and organize the field by <b>Harness, Data, Training, Evaluation, and Applications</b>. Across within-paper controlled comparisons, we expose the <em>look-once-then-read</em> failure mode and trace it to a single bottleneck—the <b>evidence-credit problem</b>: data, rewards, and benchmarks credit final answers while ignoring the visual evidence that supports them.',
+    /* 01 Overview */
+    kicker_overview: '01 · OVERVIEW', h_overview: 'What Is Multimodal Agentic Search?', abs_label: 'TL;DR ABSTRACT',
+    abstract_body: '<em>Multimodal agentic search</em> equips MLLMs to answer vision-dependent questions by alternating perception and retrieval over multiple steps—cropping key regions, querying the open web or documents, checking what comes back against memory, and citing visual evidence. Reviewing 200+ works through November 2026, we formulate a <b>decide–look–search–verify–deliver</b> loop across four autonomy levels (<b>L0–L3</b>) and organize the field into five perspectives: <b>Harness, Data, Training, Evaluation, and Applications</b>. Controlled comparisons reveal a widespread <em>look-once-then-read</em> habit traced to one root bottleneck—the <b>evidence-credit problem</b>: data, rewards, and benchmarks credit final answers while ignoring the visual evidence that supports them.',
 
-    claims: [
-      { n:'01', chip:'+4 to +75 pt', color:'#0284C7', title:'Harness Sets the Ceiling', desc:'With weights fixed, harness choices move accuracy by 4–75 pts vs. −2.5 to +3.4 for outcome-only RL—reported numbers measure model–harness pairs.' },
-      { n:'02', chip:'Data > RL Algo', color:'#7C3AED', title:'Task Structure Beats Optimizer', desc:'Supervised data instill visual search behavior while RL calibrates it; controlled gains from task construction are several times those from RL tweaks.' },
-      { n:'03', chip:'Task × World', color:'#0D9488', title:'Worlds Must Co-Evolve', desc:'Difficulty emerges jointly from the task, policy, and searchable world—training environments must expand alongside stronger policies.' },
-      { n:'04', chip:'Look-Once Mode', color:'#C27803', title:'Agents Look Once, Then Read', desc:'Shortcut-solvable tasks, answer-only rewards, and harness defaults push agents to name an entity once and reason purely in text; visual-native browsing still trails humans.' },
-      { n:'05', chip:'Core Bottleneck', color:'#BE123C', title:'The Evidence-Credit Problem', desc:'Data, rewards, and benchmarks score the final answer but rarely verify whether visual evidence was acquired, kept addressable, and faithfully cited.' }
+    ladder_title: 'Four Levels of Search Autonomy (L0 → L3)',
+    ladder_desc: 'Not all "multimodal search" systems are equally agentic. As shown below, capability scales along how freely the policy controls perception, tool selection, and visual memory across turns:',
+    cap_cover: '<b>Cover Figure.</b> Progression from static single-shot lookup (L0) to stateful, citation-grounded multimodal research (L3).',
+    levels: [
+      { code:'L0 · STATIC', color:'#64748B', title:'Single-Shot Retrieval', desc:'Fixed pipeline runs one image or text query upfront with no adaptive replanning or visual re-inspection.' },
+      { code:'L1 · GUIDED', color:'#0284C7', title:'Routed Tool Use', desc:'Policy chooses whether to search and picks a modality, but follows a shallow workflow with limited visual state.' },
+      { code:'L2 · AUTONOMOUS', color:'#7C3AED', title:'Iterative Visual Search', desc:'Interleaves cropping, zooming, web browsing, and multi-hop queries across many turns until evidence converges.' },
+      { code:'L3 · STATEFUL', color:'#0D9488', title:'Evidence-Grounded Research', desc:'Maintains addressable visual memory, verifies claims across sources, and delivers reports citing exact source regions.' }
     ],
 
-    cap_cover: '<b>Cover · Autonomy Ladder (L0–L3).</b> From single-shot fixed retrieval to stateful research agents whose answers are grounded in cited visual evidence.',
-    cap_fig1: '<b>Figure 1 · Overview.</b> Capability is <em>built</em> into weights through data and training and <em>harnessed</em> at runtime; evaluation certifies it and applications instantiate it.',
-    kicker_arch: '02 · SYSTEM & CONTROL FLOW', h_arch: 'Architecture & Paradigms',
-    lead_arch: 'How runtime harnesses orchestrate perception, search, visual memory and verification — and how policies are trained to operate inside them.',
-    cap_fig3: '<b>Figure 3 · Unified Architecture.</b> The inference-time agent loop over addressable evidence memory and the data–training pipeline that builds the policy.',
-    cap_fig5: '<b>Figure 5 · Control-Flow Paradigms.</b> Ordered from fixed pipelines and routers to adaptive ReAct loops and hierarchical multi-agent harnesses.',
-    kicker_tax: '03 · LANDSCAPE & TAXONOMY', h_tax: 'Evolution & Taxonomy',
-    lead_tax: 'Tracing the field from prompted entity-lookup pipelines to long-horizon visual browsers and evidence-grounded report generators.',
-    cap_fig2: '<b>Figure 2 · Evolutionary Tree.</b> Historical convergence from KB-VQA, visual web agents, and tool-integrated reasoning.',
-    cap_fig4: '<b>Figure 4 · Taxonomy Map.</b> 200+ works organized across Harness, Data, Training, Evaluation, and Applications.',
+    /* 02 Framework */
+    kicker_arch: '02 · CAPABILITY & SYSTEM ARCHITECTURE', h_arch: 'Where Capability Comes From',
+    lead_arch: 'Accuracy is shaped jointly by what the runtime harness exposes and what data and reinforcement learning build into the weights.',
+    ov_fig_title: 'Built into Weights vs. Harnessed at Runtime',
+    ov_fig_desc: 'Instead of treating agents as monolithic models, we organize the literature into five coupled perspectives so gains from runtime engineering, task data, and RL optimization can be cleanly separated:',
+    cap_fig1: '<b>Figure 1 · Survey Overview.</b> Five perspectives connecting runtime harness design, data, training, evaluation, and domain applications.',
+    pillars: [
+      { color:'#0284C7', name:'§3 Harness', desc:'Control flow, crop/search tools, addressable visual state, and stopping budgets.' },
+      { color:'#0D9488', name:'§4 Data', desc:'Multi-hop task synthesis, shortcut auditing, and evolving search environments.' },
+      { color:'#7C3AED', name:'§5 Training', desc:'Cold-start SFT, GRPO-family RL, process/evidence credit, and distillation.' },
+      { color:'#C27803', name:'§6 Evaluation', desc:'Benchmarks from lookup to browsing, provenance audits, and safety checks.' },
+      { color:'#BE123C', name:'§7 Applications', desc:'Long video, visually rich documents, grounded generation, and vertical domains.' }
+    ],
 
-    kicker_reading: '04 · CURATED SYLLABUS', h_reading: 'Reading List',
-    lead_reading: 'Representative works grouped by perspective and topic, mirroring the taxonomy. Each work appears once under its primary contribution.',
-    btn_expand_all: 'Expand all', btn_collapse_all: 'Collapse all', works_unit: 'works',
+    tab_arch: 'Fig. 3 · Unified Architecture', tab_paradigms: 'Fig. 5 · Control-Flow Paradigms',
+    click_zoom: 'Click figure to zoom',
+    arch_title: 'Inside the Inference Loop & Training Pipeline',
+    arch_prose: 'At inference time, a policy interacts with the visual world exclusively through its runtime harness: it emits perception or search actions, stores returned crops, pages, and frames in an addressable evidence memory, and checks verification criteria before delivering a cited output. Offline, task synthesis, shortcut filtering, supervised cold start, and RL shape the policy weights.',
+    cap_fig3: '<b>Figure 3 · Unified Architecture.</b> Top: inference-time decide–look–search–verify–deliver loop over visual memory. Bottom: data and training pipeline.',
+    arch_notes: [
+      { tag:'ACTION SPACE', title:'Crop-Before-Search Tools', desc:'Localizing target entities before issuing reverse-image queries dramatically reduces background noise compared to whole-image search.' },
+      { tag:'VISUAL MEMORY', title:'Addressable Visual State', desc:'Keeping tool-returned images addressable across turns—via context folding or evidence graphs—prevents agents from forgetting what they saw.' },
+      { tag:'POLICY LOOP', title:'Decoupled Training Stages', desc:'SFT installs the tool-calling and memory contract; RL calibrates when to look, how many hops to take, and when to stop.' }
+    ],
 
-    kicker_papers: '05 · INTERACTIVE DATABASE', h_papers: 'Paper Explorer',
-    lead_papers: 'Search and filter 622 surveyed and adjacent works by keyword, lifecycle branch, modality, and training recipe. Click any row for full metadata.',
+    para_title: 'From Fixed Pipelines to Hierarchical Multi-Agent Harnesses',
+    para_prose: 'Control flow defines who decides the next step and how information flows across turns. The field has moved rightward along this spectrum—from brittle hand-crafted graphs toward adaptive single-agent loops and specialized multi-agent harnesses for long-horizon reports:',
+    cap_fig5: '<b>Figure 5 · Control-Flow Paradigms.</b> Five structural designs ordered by runtime adaptability and state persistence.',
+    para_notes: [
+      { tag:'FIXED & ROUTED', title:'Pipelines & Modality Routers', desc:'Low latency and predictable cost, ideal for clean entity lookup—but unable to recover when the first visual query misses.' },
+      { tag:'ADAPTIVE LOOP', title:'ReAct with Visual Scratchpad', desc:'The workhorse for open-web browsing: interleaves reasoning, cropping, and search dynamically, bounded by context length.' },
+      { tag:'ORCHESTRATED', title:'Typed Multi-Agent & Ledgers', desc:'Splits planning, visual retrieval, and verification across roles sharing a structured evidence ledger for deep research reports.' }
+    ],
+
+    /* 03 Taxonomy */
+    kicker_tax: '03 · LANDSCAPE & EVOLUTION', h_tax: 'Taxonomy & Converging Lineages',
+    lead_tax: 'Over 200 works released through November 2026 organized by primary contribution and historical trajectory.',
+    tab_taxmap: 'Fig. 4 · Taxonomy Map', tab_tree: 'Fig. 2 · Evolutionary Tree',
+    tax_title: 'How to Read the Field Taxonomy',
+    tax_prose: 'Every paper in the survey is placed under its single primary contribution across five top-level branches—Harness Design (§3), Data Construction (§4), Training Paradigms (§5), Evaluation & Trust (§6), and Applications (§7)—making it easy to locate state-of-the-art methods for any specific layer of the stack.',
+    cap_fig4: '<b>Figure 4 · Taxonomy Map.</b> Full structured map of 200+ surveyed works with reference indices (clickable inside the PDF).',
+    tree_title: 'Three Converging Lineages (2023–2026)',
+    tree_prose: 'Modern multimodal search agents emerged from the convergence of three previously separate research threads that fused into unified RL-trained visual browsers during 2025–2026:',
+    cap_fig2: '<b>Figure 2 · Evolutionary Tree.</b> Historical timeline from early prompted KB-VQA tools to open-web multimodal deep research.',
+    tree_notes: [
+      { tag:'LINEAGE 1', title:'Knowledge-Based VQA & mRAG', desc:'Evolved from single-step Wikipedia/image lookup (AVIS, OmniSearch) toward multi-hop visual evidence graphs and document agents.' },
+      { tag:'LINEAGE 2', title:'Multimodal Web Browsing', desc:'Moved from screenshot-driven GUI navigation (WebVoyager, MMInA) to visual-native browsing stress tests like MM-BrowseComp.' },
+      { tag:'LINEAGE 3', title:'Tool-Integrated Visual Reasoning', desc:'Merged "thinking with images" (crop/zoom/code) with web search via RL (MMSearch-R1, DeepEyesV2, Vision-DeepResearch).' }
+    ],
+
+    /* 04 Findings */
+    kicker_findings: '04 · CONTROLLED INSIGHTS', h_findings: 'Five Empirical Findings',
+    lead_findings: 'Cross-paper leaderboards confound models with harnesses and search engines. Reading within-paper controlled ablations reveals five sharp regularities:',
+    cap_lev: '<b>Figure 8 · Leverage Hierarchy.</b> Within-paper controlled accuracy gains grouped by intervention layer: harness design and data construction consistently outweigh RL optimizer swaps.',
+    cap_sat: '<b>Benchmark Saturation.</b> Open agents are approaching saturation on first-generation lookup suites (MMSearch) while trailing sharply on visual-native multi-hop browsing.',
+
+    findings_left: [
+      { n:'01', chip:'+4 to +75 pt', color:'#0284C7', title:'The Harness Sets the Ceiling', desc:'Holding model weights fixed, adding cropped search, addressable image state, or multi-turn budgets shifts accuracy by 4 to 75 points—whereas outcome-only RL over a strong SFT baseline moves it by −2.5 to +3.4 points. Reported scores therefore measure model–harness pairs, not models alone.', ev:'Controlled evidence: Vision-DeepResearch (+19.0 from crop), WeAgent (+9.1 from visual state)' },
+      { n:'02', chip:'Data > Optimizer', color:'#7C3AED', title:'Task Structure Matters More Than the RL Algorithm', desc:'Supervised trajectories install visual search behavior while reinforcement learning mostly calibrates when and how much to search. Median controlled gains from task synthesis and shortcut removal are several times larger than swapping GRPO-family optimizers.', ev:'Controlled evidence: RACE (34.6% vs ≤6.0% post-round-1 visual use), MMSearch-OPD, SearchEyes' },
+      { n:'03', chip:'Task × Policy × World', color:'#0D9488', title:'Training Worlds Must Grow With Their Tasks', desc:'Task difficulty is a joint property of the question, the policy, and the searchable corpus. Static offline snapshots saturate quickly; recursive self-improvement loops must expand both questions and searchable worlds together.', ev:'Controlled evidence: ODE, Search-RSI, DocArena, VideoResearchAgent' }
+    ],
+    findings_right: [
+      { n:'04', chip:'Look-Once Mode', color:'#C27803', title:'Most Agents Look Once, Then Read', desc:'Shortcut-solvable benchmarks, answer-only rewards, and text-heavy harness defaults encourage agents to inspect the image once to name an entity and then reason purely in text. Consequently, lookup suites like MMSearch are near saturation while visual-native browsing (MM-BrowseComp, VDR-Bench) still lags humans badly.', ev:'Controlled evidence: MM-BrowseComp, VisBrowse-Bench, VDR-Bench, SUPERGLASSES' },
+      { n:'05', chip:'Root Bottleneck', color:'#BE123C', title:'The Evidence-Credit Problem', desc:'Behind all four patterns lies one root failure: data, rewards, and benchmarks score only the final answer, rarely crediting whether visual evidence was genuinely acquired, kept addressable, and faithfully cited. Even strong agents recover complete web provenance on fewer than 8% of questions.', ev:'Controlled evidence: GroundedVDR (<8% complete provenance), NTEP-R, TAPO, ICA, Silent Failures' }
+    ],
+
+    /* 05 Explorer & Benchmarks */
+    kicker_explorer: '05 · DATABASE & BENCHMARKS', h_explorer: 'Explore Papers & Reported Results',
+    lead_explorer: 'Filter all 622 indexed works interactively, inspect reported open-agent scores, or trace how evaluation benchmarks evolved.',
+    tab_papers: 'Paper Explorer (622)', tab_lb: 'Open-Agent Leaderboard', tab_bench: 'Benchmark Genealogy',
     search_ph: 'Search by name, title or idea (e.g. crop, video, reward, BrowseComp)…',
     opt_core: 'Core works', opt_adj: 'Related works', opt_all: 'All (622)',
     opt_branch: 'All branches', opt_mod: 'Any modality', opt_train: 'Any training',
@@ -76,55 +129,20 @@ const I18N = {
     sort_new: 'Newest', sort_old: 'Oldest', papers_unit: 'papers',
     th_date: 'Date', th_work: 'Work', th_idea: 'Key idea', th_branch: 'Branch', th_lvl: 'Lvl', th_train: 'Train',
     btn_more: 'Show more',
-
-    kicker_results: '06 · REPORTED SCORES', h_results: 'Reported Results of Open Agents',
-    lead_results: 'Scores as reported in each paper. Harnesses, budgets, judges and search engines differ, so this is not a controlled comparison (Paper §8). Click any header to sort; best per column is highlighted.',
-    cap_bench: '<b>Benchmark Genealogy.</b> Evaluation shifts from single-fact lookup toward certifying visual necessity and evidence-level provenance.',
+    lb_note: '<b>Reading note:</b> Scores below are quoted directly from each paper. Because harnesses, search APIs, turn budgets, and LLM judges differ across papers, treat this table as a timeline of reported <em>model–harness</em> milestones rather than a controlled benchmark (see Paper §8). Click any column header to sort.',
     lb_agent: 'Agent', lb_date: 'Date',
 
-    kicker_findings: '07 · CONTROLLED INSIGHTS', h_findings: 'Key Findings & Empirical Regularities',
-    lead_findings: 'Ten empirical patterns distilled from within-paper controlled ablations rather than raw leaderboard numbers.',
-    cap_sat: 'Best reported open-agent scores on first- and second-generation benchmarks.',
-    cap_lev: 'Within-paper controlled gains grouped by the layer of the intervention.',
-
-    lessons: [
-      ['Localize before you search', 'Region and multi-entity crops beat whole-image search; forced cropped search lifts Gemini-2.5-Pro from 13.0 to 32.0 on VDR-Bench.', 'Vision-DeepResearch · HyperEyes · DeepMMSearch-R1'],
-      ['Images must stay addressable', 'Re-feeding tool-returned images as referenceable state is worth about 9 points (55.97 vs. 46.89).', 'WeAgent-MMSearch · ODE · LMM-Searcher'],
-      ['Searching is not always better', 'Indiscriminate retrieval can hurt; a search penalty cuts calls by 32.9% while improving accuracy.', 'SUPERGLASSES · MMSearch-R1 · SearchGen'],
-      ['Data must make vision necessary', 'Removing textual shortcuts raises post-first-round visual tool use to 34.6% (vs. at most 6.0%).', 'RACE · SearchEyes · MMSearch-OPD'],
-      ['Cold start depends on the base model', 'SFT mainly installs the agent contract; bases that already honor it can learn by RL alone.', 'WebWatcher · DeepEyesV2 · LiteSearch-VL'],
-      ['Outcome rewards hide behavior', 'Evidence-level process rewards match accuracy with about half the tool calls.', 'NTEP-R · REVERSE · ProMMSearchAgent'],
-      ['Credit assignment is the RL bottleneck', 'Over half of failing rollouts contain tool calls equivalent to those in successful ones.', 'TAPO · ICA · Neos · AdaVDR'],
-      ['Efficiency is learnable', '64.0 accuracy in 2.2 turns vs. 54.1 in 11.6; 93.2% lower reasoning latency.', 'HyperEyes · SSR'],
-      ['Planning outweighs perception at the frontier', 'Swapping the planner drops 81.4 → 14.7, while swapping perception stays ≥ 58.9.', 'Omni-Decision · OmniGAIA · MERRIN'],
-      ['Answers overstate grounding', 'No agent recovers complete web evidence on more than 8% of questions.', 'GroundedVDR · Silent Failures · Sci-MMR']
+    bench_title: 'Three Generations of Evaluation Benchmarks',
+    bench_prose: 'Evaluation has co-evolved with agent capability—shifting from whether an agent can find a single entity fact to whether vision was causally required and whether every claim in a long report is grounded in real visual sources:',
+    cap_bench: '<b>Benchmark Genealogy.</b> Evolution across lookup QA, visual-native browsing, and process/provenance-audited research suites.',
+    bench_notes: [
+      { tag:'GEN 1 · LOOKUP', title:'Entity-Lookup Search QA', desc:'MMSearch and LiveVQA pioneered live multimodal retrieval, but many items can be solved by one reverse-image query plus text reading.' },
+      { tag:'GEN 2 · BROWSING', title:'Visual-Native Multi-Hop Browsing', desc:'MM-BrowseComp, MMSearch-Plus, VDR-Bench, and VisBrowse-Bench eliminate text shortcuts and demand iterative visual localization.' },
+      { tag:'GEN 3 · PROVENANCE', title:'Process, Evidence & Report Audits', desc:'GroundedVDR, MiroEval, Sci-MMR, and TVIR grade intermediate evidence retrieval, trajectory faithfulness, and visual citation quality.' }
     ],
 
-    kicker_figures: '08 · VISUAL ASSETS', h_figures: 'Figure Gallery',
-    lead_figures: 'Click any figure to inspect full size or download a high-resolution PNG.',
-    gallery: [
-      ['fig0_cover', 'Cover · Autonomy Ladder'],
-      ['fig1_overview', 'Fig. 1 · Capability Overview'],
-      ['fig_tree', 'Fig. 2 · Evolutionary Tree'],
-      ['fig_arch', 'Fig. 3 · Unified Architecture'],
-      ['fig_taxmap', 'Fig. 4 · Taxonomy Map'],
-      ['fig_paradigms', 'Fig. 5 · Control-Flow Paradigms'],
-      ['fig_bench', 'Benchmark Genealogy'],
-      ['fig_saturation', 'Benchmark Saturation'],
-      ['fig_leverage', 'Leverage Hierarchy']
-    ],
-
-    kicker_lumi: '09 · MASCOT', h_lumi: 'Meet Lumi',
-    lead_lumi: 'Lumi is the project’s owl. One eye is a magnifier (<em>search</em>) and the other a camera aperture (<em>perception</em>). Lumi appears throughout the survey in poses mirroring each stage of multimodal agentic search.',
-    mascots: [
-      ['front','Lumi','default'],['search','Acquire','search'],['crop','Localize','crop & zoom'],
-      ['browse','Browse','visual web'],['video','Video','frame search'],['doc','Documents','page evidence'],
-      ['listen','Audio','omni-modal'],['think','Reason','plan'],['verify','Verify','check evidence'],
-      ['report','Synthesize','cited report'],['read','Learn','study'],['teach','Teach','explain'],
-      ['wave','Hello','welcome'],['celebrate','Done','solved'],['sleep','Idle','budget saved']
-    ],
-
-    kicker_cite: '10 · CITATION', h_cite: 'Citation', btn_copy: 'Copy BibTeX', btn_copied: 'Copied ✓',
+    /* 06 Citation & Modal */
+    kicker_cite: '06 · CITATION', h_cite: 'Citation', btn_copy: 'Copy BibTeX', btn_copied: 'Copied ✓',
     footer_main: 'Seeing to Search, Searching to See · Ming Dai · Updated 2026-12',
     footer_sub: 'Paper list and metadata CC BY 4.0 · Reported numbers are quoted from the original papers.',
     modal_core: 'core work', modal_adj: 'related work',
@@ -135,21 +153,19 @@ const I18N = {
 
   zh: {
     brand: '以视促搜 · MMSearch',
-    nav_overview: '概览', nav_arch: '系统架构', nav_tax: '演化与分类',
-    nav_reading: '精读列表', nav_papers: '文献检索', nav_results: '评测榜单',
-    nav_findings: '核心洞察', nav_figures: '高清图库', nav_guide: '双语导读 ↗',
+    nav_overview: '概览', nav_arch: '系统框架', nav_tax: '分类与演化',
+    nav_findings: '核心发现', nav_explorer: '文献与榜单', nav_cite: '引用', nav_guide: '双语导读 ↗',
     hero_eyebrow: '前沿综述 · 2026 年 11 月 · 200+ 篇论文 · L0–L3',
     hero_t1: '以视促搜，', hero_t2: '以搜见微',
     hero_sub: '多模态智能体搜索全景综述（Seeing to Search, Searching to See）',
     hero_meta: '多模态智能体搜索综述与持续更新文献库',
     st_decide: '决策 Decide', st_look: '观察 Look', st_search: '搜索 Search', st_verify: '验证 Verify', st_deliver: '交付 Deliver',
-    loop_default: '悬停上方任意阶段，查看「决策—观察—搜索—验证—交付」多模态证据闭环。',
     loop_stages: {
-      decide: '决策（Decide）：判断知识边界、拆解子问题，决定是否需要视觉操作或外部检索。',
-      look: '观察（Look）：主动裁剪、缩放并定位图像细节、视频关键帧或文档页面区域后再发起查询。',
-      search: '搜索（Search）：调用开放网页、以图搜图、文档或视频检索工具，在多跳交互中持续获取证据。',
-      verify: '验证（Verify）：结合可寻址视觉证据记忆交叉核验新观察，拒绝文本捷径与幻觉冲突。',
-      deliver: '交付（Deliver）：生成带可溯源视觉引用的精准回答、图文深度研究报告或视觉创作结果。'
+      decide: '决策（Decide）——判断自身知识边界、拆解子问题，决定是否需要视觉操作或外部搜索。',
+      look: '观察（Look）——先对图像关键区域、视频帧或文档局部进行裁剪与放大定位，再发起检索。',
+      search: '搜索（Search）——执行开放网页、以图搜图、文档或视频多跳检索，持续探索返回页面。',
+      verify: '验证（Verify）——结合可寻址视觉证据记忆交叉核验新观察，排除文本捷径与冲突信息。',
+      deliver: '交付（Deliver）——综合多源证据输出精准回答、带图溯源研究报告或视觉生成结果。'
     },
     btn_paper: '阅读论文 (PDF)', btn_guide: '双语交互导读', btn_github: 'GitHub 列表',
     btn_explore: '文献浏览器', btn_cite: '引用 BibTeX',
@@ -157,34 +173,90 @@ const I18N = {
     stat_core: '核心分类论文', stat_total: '文献库总收录', stat_lenses: '五大能力视角',
     stat_levels: '搜索自主分级', stat_harness: 'Harness 杠杆幅度',
 
-    kicker_overview: '01 · 全文速览', h_overview: '核心摘要与五大论断', abs_label: '精炼摘要 TL;DR',
-    abstract_body: '<b>多模态智能体搜索（Multimodal Agentic Search）</b> 让多模态大模型通过多步交替的「感知与检索」回答必须依赖视觉才能解决的问题——主动裁剪关键区域、检索开放网页或文档、对照证据记忆核验结果，并给出可溯源的视觉引用。本综述系统梳理截至 2026 年 11 月的 200 余项工作，提出 <b>决策—观察—搜索—验证—交付</b> 闭环与 <b>L0–L3</b> 自主分级，围绕 <b>Harness 系统、数据构造、训练范式、评测可信与应用落地</b> 五大视角展开分析。基于论文内部的受控对照实验，我们揭示了智能体普遍存在的 <em>看一眼就读文本（look-once-then-read）</em> 模式，并将其归因于根本瓶颈——<b>证据归因问题（Evidence-Credit Problem）</b>：现有数据、奖励与评测大多只奖励最终答案，而忽视了支撑答案的视觉证据。',
+    /* 01 Overview */
+    kicker_overview: '01 · 综述概览', h_overview: '什么是多模态智能体搜索？', abs_label: '精炼摘要 TL;DR',
+    abstract_body: '<b>多模态智能体搜索（Multimodal Agentic Search）</b> 让多模态大模型通过多步交替的「感知与检索」回答必须依赖视觉才能解决的问题——主动裁剪关键区域、检索开放网页或文档、对照证据记忆核验结果，并给出可溯源的视觉引用。本综述系统梳理截至 2026 年 11 月的 200 余项代表工作，提出 <b>决策—观察—搜索—验证—交付</b> 闭环与 <b>L0–L3</b> 自主分级，围绕 <b>Harness 系统、数据构造、训练范式、评测可信与应用落地</b> 五大视角展开分析。受控实验表明，当前智能体普遍陷入 <em>看一眼就读文本（look-once-then-read）</em> 的捷径习惯，其根本症结在于 <b>证据归因问题（Evidence-Credit Problem）</b>：现有数据、奖励与评测大多只给最终答案打分，却忽视了支撑答案的视觉证据。',
 
-    claims: [
-      { n:'01', chip:'+4 ~ +75 pt', color:'#0284C7', title:'Harness 决定能力上限', desc:'模型权重不变时，调整运行时 Harness 可带来 4–75 分波动；而强 SFT 基础上仅做结果奖励 RL 仅变动 −2.5 到 +3.4 分，榜单分数本质反映「模型—Harness 组合」。' },
-      { n:'02', chip:'数据 > RL 算法', color:'#7C3AED', title:'任务结构胜过优化器微调', desc:'有监督数据负责注入视觉搜索行为，RL 主要做校准；数据构造带来的受控增益中位数是替换 RL 优化器的数倍。' },
-      { n:'03', chip:'任务 × 搜索世界', color:'#0D9488', title:'搜索世界必须协同演化', desc:'任务难度由问题、策略与可搜索世界共同决定——随着策略变强，训练所处的搜索环境也必须同步扩展。' },
-      { n:'04', chip:'看一眼就读文本', color:'#C27803', title:'捷径驱动的文本化倾向', desc:'存在捷径的任务、唯结果奖励与默认 Harness 共同促使智能体只看一次图就全程读文本；实体查询类基准趋于饱和，而原生视觉浏览仍明显落后人类。' },
-      { n:'05', chip:'根本瓶颈', color:'#BE123C', title:'视觉证据归因问题', desc:'数据、奖励与评测普遍只给最终答案打分，很少检验视觉证据是否真正被获取、保持可寻址并被忠实引用。' }
+    ladder_title: '搜索自主性的四个层级（L0 → L3）',
+    ladder_desc: '并非所有「多模态搜索」系统都具备同等的智能体自主性。下图按模型对视觉感知、工具调度与跨轮记忆的控制深度，将现有系统划分为四个清晰阶段：',
+    cap_cover: '<b>封面图 · 自主性阶梯。</b> 从单次固定检索（L0）演进至维护视觉状态、支持可验证引用的深度研究智能体（L3）。',
+    levels: [
+      { code:'L0 · 静态检索', color:'#64748B', title:'单次固定查询', desc:'预设流水线一次性发起图文检索，无法根据返回结果重规划或重新看图。' },
+      { code:'L1 · 路由引导', color:'#0284C7', title:'条件工具调度', desc:'模型可判断是否需要检索及选用何种模态，但交互较浅，缺乏持久视觉状态。' },
+      { code:'L2 · 自主多跳', color:'#7C3AED', title:'迭代视觉搜索', desc:'在多轮中自由交替裁剪、缩放、网页浏览与多跳检索，直至视觉与文本证据收敛。' },
+      { code:'L3 · 状态研究', color:'#0D9488', title:'证据溯源交付', desc:'维护可寻址视觉证据记忆，主动核验矛盾并交付精确引用源图像区域的研究报告。' }
     ],
 
-    cap_cover: '<b>封面 · 搜索自主性阶梯（L0–L3）。</b> 从单次固定查询演进到多轮有状态深度研究，最终交付可验证的视觉证据引用。',
-    cap_fig1: '<b>图 1 · 全景框架。</b> 智能体能力由数据与训练「内化」进权重，由运行时 Harness「外化」释放，经评测体系认证并落地于多模态应用。',
-    kicker_arch: '02 · 系统与控制流', h_arch: '统一架构与控制流范式',
-    lead_arch: '拆解运行时 Harness 如何编排感知、检索、视觉记忆与验证闭环，以及策略如何通过数据与强化学习在其中习得能力。',
-    cap_fig3: '<b>图 3 · 统一系统架构。</b> 推理侧基于可寻址证据记忆的智能体闭环，与训练侧从任务合成到策略优化的完整管线。',
-    cap_fig5: '<b>图 5 · 控制流范式光谱。</b> 从静态流水线、路由器演进到自适应 ReAct 循环与层级多智能体编排。',
-    kicker_tax: '03 · 演化与分类', h_tax: '技术演化树与分类图谱',
-    lead_tax: '追踪领域如何从基于提示的实体查询流水线，汇流演进为长视野视觉浏览与图文溯源深度研究智能体。',
-    cap_fig2: '<b>图 2 · 领域演化树。</b> 展示知识型 VQA、视觉网页智能体与工具集成推理三条脉络的汇聚演进。',
-    cap_fig4: '<b>图 4 · 全景分类图谱。</b> 按 Harness、数据、训练、评测与应用五大视角组织 200+ 篇代表性工作。',
+    /* 02 Framework */
+    kicker_arch: '02 · 能力拆解与系统架构', h_arch: '智能体能力究竟来自哪里？',
+    lead_arch: '系统表现既非纯靠模型权重，也非纯靠提示词，而是由「权重内化能力」与「运行时 Harness 编排」共同决定。',
+    ov_fig_title: '权重内化（Built）与运行时释放（Harnessed）',
+    ov_fig_desc: '为避免将工程脚手架红利误判为算法增益，我们将多模态智能体搜索拆解为五个紧密耦合的层次，逐层厘清各自贡献：',
+    cap_fig1: '<b>图 1 · 综述全景框架。</b> 五大视角串联运行时 Harness、数据构造、训练范式、评测可信度与多元应用场景。',
+    pillars: [
+      { color:'#0284C7', name:'§3 Harness', desc:'控制流编排、裁剪/搜索工具、可寻址视觉记忆与停止预算。' },
+      { color:'#0D9488', name:'§4 数据构造', desc:'多跳视觉任务合成、文本捷径审计与动态演化的搜索环境。' },
+      { color:'#7C3AED', name:'§5 训练范式', desc:'冷启动 SFT、GRPO 系 RL、证据过程奖励归因与高效蒸馏。' },
+      { color:'#C27803', name:'§6 评测可信', desc:'从查询到浏览的基准演进、视觉溯源审计与安全隐私防线。' },
+      { color:'#BE123C', name:'§7 应用落地', desc:'长视频检索、富视觉文档、搜索增强生成及垂直行业应用。' }
+    ],
 
-    kicker_reading: '04 · 分类精读', h_reading: '主题精读列表',
-    lead_reading: '按综述分类树组织的代表性论文，每篇工作归入其最核心的贡献分支，支持一键展开或折叠浏览。',
-    btn_expand_all: '全部展开', btn_collapse_all: '全部折叠', works_unit: '篇',
+    tab_arch: '图 3 · 统一系统架构', tab_paradigms: '图 5 · 控制流范式',
+    click_zoom: '点击图表可全屏放大',
+    arch_title: '推理闭环与离线训练管线全景',
+    arch_prose: '在推理阶段，策略模型通过 Harness 与开放视觉世界交互：每一步发出视觉感知或搜索动作，将裁剪图、网页截图与视频帧沉淀至可寻址证据记忆，并在验证通过后交付带引用的结果；在离线侧，任务合成、捷径过滤、监督冷启动与强化学习共同塑造模型权重。',
+    cap_fig3: '<b>图 3 · 统一系统架构。</b> 上半部展示基于视觉证据记忆的推理闭环；下半部展示数据构造与策略训练管线。',
+    arch_notes: [
+      { tag:'动作空间', title:'先裁剪，再以图搜图', desc:'在调用视觉检索前先定位并裁剪目标实体，可大幅剔除背景干扰，相比整图搜索带来显著精度跃升。' },
+      { tag:'视觉记忆', title:'保持图像状态可寻址', desc:'通过上下文折叠、分阶段加载或证据图结构，让工具返回的图片在多轮后依然可被再次引用和核验。' },
+      { tag:'策略构建', title:'冷启动与 RL 分工明确', desc:'SFT 负责建立工具调用与记忆格式契约；RL 则在此基础上校准检索时机、步数预算与停止决策。' }
+    ],
 
-    kicker_papers: '05 · 交互文献库', h_papers: '交互式论文浏览器',
-    lead_papers: '支持按关键词、生命周期分支、模态与训练范式实时检索 622 篇核心及相关论文；点击任意条目查看详情与代码链接。',
+    para_title: '从静态流水线演进到层级多智能体编排',
+    para_prose: '控制流决定了谁掌控下一步决策以及视觉信息如何跨轮传递。领域正沿下图从左向右演进——从固定规则脚本走向自适应单智能体循环，再到面向长篇研究报告的多角色协作架构：',
+    cap_fig5: '<b>图 5 · 控制流范式光谱。</b> 按运行时自适应能力与状态持久化程度排列的五类典型架构。',
+    para_notes: [
+      { tag:'静态与路由', title:'固定流水线 / 模态路由器', desc:'延迟低、成本可控，适合清晰的实体查询任务；但一旦首轮检索偏差，缺乏纠错回溯机制。' },
+      { tag:'自适应循环', title:'带视觉草稿本的 ReAct', desc:'当前开放网页浏览的主力范式：动态交替推理、裁剪与检索，主要受限于长上下文视觉令牌开销。' },
+      { tag:'多角色协同', title:'类型化多智能体与证据账本', desc:'将规划、视觉检索与验证拆分给专职子智能体，并共享结构化证据账本，适合深度图文研究报告。' }
+    ],
+
+    /* 03 Taxonomy */
+    kicker_tax: '03 · 领域全貌与演化', h_tax: '分类图谱与技术演化脉络',
+    lead_tax: '系统梳理截至 2026 年 11 月的 200+ 篇代表性文献，按核心贡献与历史脉络建立全局坐标系。',
+    tab_taxmap: '图 4 · 全景分类图谱', tab_tree: '图 2 · 领域演化树',
+    tax_title: '如何阅读本综述的分类体系',
+    tax_prose: '我们坚持「唯一主贡献归类」原则，将 200 余项工作按其最核心的突破分别归入 Harness 设计（§3）、数据构造（§4）、训练范式（§5）、评测与可信（§6）及应用场景（§7）五大分支，便于研究者快速定位某一细分方向的前沿方法（PDF 版本中所有引用编号均可直接点击跳转）。',
+    cap_fig4: '<b>图 4 · 全景分类图谱。</b> 按五大视角与细分子主题组织的 200+ 篇代表论文索引。',
+    tree_title: '三条研究脉络的汇聚演进（2023–2026）',
+    tree_prose: '今天的多模态智能体搜索并非凭空出现，而是由三条原本独立发展的技术脉络在 2025–2026 年深度融合、并最终汇流为 RL 驱动的开放视觉深研智能体：',
+    cap_fig2: '<b>图 2 · 领域演化树。</b> 追踪多模态智能体搜索从早期提示词工具到开放网页深度研究的演化轨迹。',
+    tree_notes: [
+      { tag:'脉络一', title:'知识型 VQA 与多模态 RAG', desc:'从早期单步百科/以图搜图（AVIS、OmniSearch）演进为多跳视觉证据图与长文档视觉检索智能体。' },
+      { tag:'脉络二', title:'多模态网页浏览智能体', desc:'从截图驱动的 GUI 导航（WebVoyager、MMInA）升级为面向高难视觉推理的开放浏览评测（MM-BrowseComp）。' },
+      { tag:'脉络三', title:'工具集成视觉推理（TIR）', desc:'借助强化学习将「用图像思考（裁剪/缩放/代码）」与开放搜索融合进统一策略（MMSearch-R1、DeepEyesV2 等）。' }
+    ],
+
+    /* 04 Findings */
+    kicker_findings: '04 · 受控实验洞察', h_findings: '超越榜单的五大核心发现',
+    lead_findings: '跨论文排行榜往往混杂了不同的 Harness 与搜索引擎；通过精读论文内部的受控消融实验，我们提炼出五条关键规律：',
+    cap_lev: '<b>图 8 · 干预层级杠杆对比。</b> 按改动层级汇总的论文内部受控增益：Harness 设计与数据构造带来的收益远超单纯更换 RL 算法。',
+    cap_sat: '<b>基准饱和度对比。</b> 开源智能体在第一代实体查询基准（MMSearch）上已逼近饱和，但在原生视觉多跳浏览任务上仍存在巨大缺口。',
+
+    findings_left: [
+      { n:'01', chip:'+4 ~ +75 分', color:'#0284C7', title:'Harness 决定能力上限', desc:'模型权重完全不变时，调整裁剪搜索、可寻址视觉状态或步数预算等 Harness 设计可带来 4 至 75 分的巨幅波动；相比之下，强 SFT 基础上的纯结果 RL 仅带来 −2.5 到 +3.4 分变化。公开分数本质衡量的是「模型—Harness 组合」。', ev:'代表受控证据：Vision-DeepResearch（裁剪 +19.0）、WeAgent（视觉状态 +9.1）' },
+      { n:'02', chip:'数据 > RL 算法', color:'#7C3AED', title:'任务结构比 RL 优化器更重要', desc:'有监督数据负责将视觉搜索习惯注入模型，RL 主要起校准作用。精心设计的多跳任务合成与去捷径过滤所带来的受控增益中位数，是替换 GRPO 类优化算法变体的数倍。', ev:'代表受控证据：RACE（首轮后视觉工具使用率 34.6% vs ≤6.0%）、MMSearch-OPD、SearchEyes' },
+      { n:'03', chip:'任务 × 策略 × 世界', color:'#0D9488', title:'训练搜索世界必须随任务同步演化', desc:'任务难度并非静态属性，而是由题目、策略能力与可搜索世界三者共同决定。静态离线语料很快会被学透，递归自进化系统必须同步扩展问题难度与可搜索环境。', ev:'代表受控证据：ODE、Search-RSI、DocArena、VideoResearchAgent' }
+    ],
+    findings_right: [
+      { n:'04', chip:'看一眼就读文本', color:'#C27803', title:'大多数智能体仍陷于「看一眼就读文本」', desc:'存在捷径的基准、唯结果奖励与偏重文本的默认 Harness，共同促使模型只看一次图识别出实体后便全程转入纯文本检索推理。因此实体查询类基准（MMSearch）趋于饱和，而真正依赖视觉浏览的基准（MM-BrowseComp、VDR-Bench）仍大幅落后人类。', ev:'代表受控证据：MM-BrowseComp、VisBrowse-Bench、VDR-Bench、SUPERGLASSES' },
+      { n:'05', chip:'根本瓶颈', color:'#BE123C', title:'视觉证据归因问题（Evidence-Credit Problem）', desc:'上述现象背后指向同一根源：数据构造、奖励函数与评测指标大多只为「最终答案」计分，极少核验视觉证据是否真正被获取、持续可寻址并忠实引用。前沿智能体在超过 92% 的问题上仍无法完整还原网页支撑证据链。', ev:'代表受控证据：GroundedVDR（完整证据恢复率 <8%）、NTEP-R、TAPO、ICA、Silent Failures' }
+    ],
+
+    /* 05 Explorer & Benchmarks */
+    kicker_explorer: '05 · 文献库与评测榜单', h_explorer: '交互文献检索与公开结果',
+    lead_explorer: '支持实时检索全部 622 篇收录论文、查看开源智能体公开报告成绩，并回顾三代评测基准的演化谱系。',
+    tab_papers: '文献浏览器 (622)', tab_lb: '开源智能体榜单', tab_bench: '基准演化谱系',
     search_ph: '按简称、标题或核心思想搜索（如 crop、video、reward、BrowseComp）…',
     opt_core: '核心论文', opt_adj: '相关拓展', opt_all: '全部 (622)',
     opt_branch: '全部视角', opt_mod: '全部模态', opt_train: '全部训练方式',
@@ -192,55 +264,20 @@ const I18N = {
     sort_new: '按时间最新', sort_old: '按时间最早', papers_unit: '篇论文',
     th_date: '日期', th_work: '工作', th_idea: '核心亮点', th_branch: '分支', th_lvl: '分级', th_train: '训练',
     btn_more: '加载更多',
-
-    kicker_results: '06 · 公开结果汇总', h_results: '开源智能体公开榜单结果',
-    lead_results: '以下为各论文原始报告分数。因不同工作的 Harness、调用预算、裁判模型与搜索引擎各异，本表不构成严格受控对比（详见论文 §8）。点击表头可排序，每列最高分已高亮。',
-    cap_bench: '<b>基准演化谱系。</b> 评测焦点正从单点事实查询转向验证「视觉必要性」与「证据级溯源」。',
+    lb_note: '<b>阅读说明：</b>下表分数均直接引自各原论文报告。由于不同工作所用的运行时 Harness、搜索 API、轮次预算与裁判模型各不相同，本表反映的是「模型—Harness 组合」的阶段性进展，而非严格同条件受控对比（详见论文 §8）。点击任意列标题可排序。',
     lb_agent: '智能体', lb_date: '日期',
 
-    kicker_findings: '07 · 受控实验洞察', h_findings: '核心发现与十条实证规律',
-    lead_findings: '从论文内部受控消融实验提炼出的十条规律，超越单纯的排行榜分数对比。',
-    cap_sat: '开源智能体在第一代与第二代代表基准上的最佳报告成绩对比。',
-    cap_lev: '按干预层级归类的论文内部受控增益分布（Harness vs. 数据 vs. RL）。',
-
-    lessons: [
-      ['先定位，再搜索', '区域裁剪与多实体裁剪显著优于整图检索；强制裁剪搜索使 Gemini-2.5-Pro 在 VDR-Bench 上从 13.0 跃升至 32.0。', 'Vision-DeepResearch · HyperEyes · DeepMMSearch-R1'],
-      ['图像必须保持可寻址状态', '将工具返回的图像以可引用状态重新喂入上下文，可带来约 9 分收益（55.97 vs. 46.89）。', 'WeAgent-MMSearch · ODE · LMM-Searcher'],
-      ['搜索并非越多越好', '盲目检索反而引入噪声；引入搜索惩罚可将调用次数减少 32.9%，同时提升准确率。', 'SUPERGLASSES · MMSearch-R1 · SearchGen'],
-      ['数据必须让视觉不可替代', '消除纯文本捷径后，首轮之后的视觉工具调用比例从不足 6.0% 提升至 34.6%。', 'RACE · SearchEyes · MMSearch-OPD'],
-      ['是否需要冷启动取决于基座模型', 'SFT 主要用于植入智能体调用契约；本身已遵循契约的强基座可直接通过 RL 习得能力。', 'WebWatcher · DeepEyesV2 · LiteSearch-VL'],
-      ['纯结果奖励会掩盖低效行为', '证据级过程奖励在达到同等准确率的同时，可将工具调用次数削减约一半。', 'NTEP-R · REVERSE · ProMMSearchAgent'],
-      ['信用分配是 RL 的关键瓶颈', '超过一半的失败轨迹中，包含与成功轨迹等价的有效工具调用，亟需细粒度归因。', 'TAPO · ICA · Neos · AdaVDR'],
-      ['高效率同样可以通过训练习得', '在 2.2 轮内达到 64.0 准确率（对比 11.6 轮的 54.1），并将推理延迟降低 93.2%。', 'HyperEyes · SSR'],
-      ['前沿瓶颈上规划重于感知', '替换规划器会导致准确率从 81.4 骤降至 14.7，而替换感知模块仍能保持 ≥ 58.9。', 'Omni-Decision · OmniGAIA · MERRIN'],
-      ['最终答案分数高估了证据接地', '目前没有任何智能体能在超过 8% 的问题上完整找齐网页支撑证据。', 'GroundedVDR · Silent Failures · Sci-MMR']
+    bench_title: '三代多模态搜索评测基准的演进',
+    bench_prose: '随着智能体能力跃迁，评测重点正经历三次清晰迭代——从检验「能否查到单一事实」，逐步转向验证「视觉是否真正不可替代」以及「长报告中的每一条论断是否有真实视觉出处」：',
+    cap_bench: '<b>基准演化谱系。</b> 覆盖实体查询 QA、原生视觉浏览与过程/证据级研究审计三代代表基准。',
+    bench_notes: [
+      { tag:'第一代 · 实体查询', title:'单点知识检索 QA', desc:'以 MMSearch、LiveVQA 为代表，开启实时多模态搜索评测，但不少题目可通过单次以图搜图加文本阅读解决。' },
+      { tag:'第二代 · 视觉浏览', title:'原生视觉多跳浏览', desc:'MM-BrowseComp、MMSearch-Plus、VDR-Bench 与 VisBrowse-Bench 严控纯文本捷径，迫使模型多步看图与定位。' },
+      { tag:'第三代 · 证据溯源', title:'过程验证与研究报告审计', desc:'GroundedVDR、MiroEval、Sci-MMR 与 TVIR 对中间检索证据、推理轨迹忠实度与视觉引用质量进行细粒度评分。' }
     ],
 
-    kicker_figures: '08 · 视觉图库', h_figures: '论文高清图库',
-    lead_figures: '点击任意图表可全屏放大检视，或直接下载高清 PNG。',
-    gallery: [
-      ['fig0_cover', '封面 · 自主性阶梯'],
-      ['fig1_overview', '图 1 · 能力全景图'],
-      ['fig_tree', '图 2 · 领域演化树'],
-      ['fig_arch', '图 3 · 统一系统架构'],
-      ['fig_taxmap', '图 4 · 分类图谱'],
-      ['fig_paradigms', '图 5 · 控制流范式'],
-      ['fig_bench', '基准演化谱系'],
-      ['fig_saturation', '基准饱和度分析'],
-      ['fig_leverage', '干预层级杠杆对比']
-    ],
-
-    kicker_lumi: '09 · 项目吉祥物', h_lumi: '认识 Lumi',
-    lead_lumi: 'Lumi 是本项目的猫头鹰吉祥物：一只眼是放大镜（象征<em>搜索</em>），另一只眼是相机光圈（象征<em>视觉感知</em>）。它的 15 种姿态对应多模态智能体搜索的各个关键环节。',
-    mascots: [
-      ['front','Lumi','默认形象'],['search','获取','主动搜索'],['crop','定位','裁剪缩放'],
-      ['browse','浏览','视觉网页'],['video','视频','帧级检索'],['doc','文档','页面证据'],
-      ['listen','音频','全模态感知'],['think','推理','规划决策'],['verify','核验','交叉验证'],
-      ['report','综合','带引报告'],['read','学习','知识内化'],['teach','讲解','教学演示'],
-      ['wave','问候','欢迎来访'],['celebrate','完成','成功求解'],['sleep','省流','预算节制']
-    ],
-
-    kicker_cite: '10 · 学术引用', h_cite: '引用格式', btn_copy: '复制 BibTeX', btn_copied: '已复制 ✓',
+    /* 06 Citation & Modal */
+    kicker_cite: '06 · 学术引用', h_cite: '引用格式', btn_copy: '复制 BibTeX', btn_copied: '已复制 ✓',
     footer_main: 'Seeing to Search, Searching to See · Ming Dai · 更新于 2026-12',
     footer_sub: '论文列表与元数据采用 CC BY 4.0 协议 · 榜单分数均引自对应原始论文。',
     modal_core: '核心论文', modal_adj: '相关拓展',
@@ -251,7 +288,7 @@ const I18N = {
 };
 
 /* ==========================================================================
-   STATE: LANGUAGE & THEME
+   STATE: LANGUAGE, THEME, ACTIVE LOOP STAGE
    ========================================================================== */
 const urlParams = new URLSearchParams(location.search);
 let lang = urlParams.get('lang') || localStorage.getItem('mas_lang') || 'en';
@@ -259,6 +296,8 @@ if (lang !== 'en' && lang !== 'zh') lang = 'en';
 
 let theme = urlParams.get('theme') || localStorage.getItem('mas_theme') || 'light';
 if (theme !== 'light' && theme !== 'dark') theme = 'light';
+
+let activeStage = 'decide';
 
 function applyTheme(t) {
   theme = t;
@@ -269,6 +308,22 @@ function applyTheme(t) {
 }
 applyTheme(theme);
 $('#themeBtn').onclick = () => applyTheme(theme === 'dark' ? 'light' : 'dark');
+
+/* ==========================================================================
+   TABS
+   ========================================================================== */
+$$('.tabs').forEach(group => {
+  const container = group.closest('.story-card, section');
+  group.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      group.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+      container.querySelectorAll(':scope > .tab-pane').forEach(p => {
+        p.classList.toggle('active', p.dataset.pane === target);
+      });
+    });
+  });
+});
 
 /* ==========================================================================
    MODAL & ZOOMABLE FIGURES
@@ -294,10 +349,9 @@ $$('.fig.zoomable').forEach(fig => {
 function openPaper(p) {
   if (!p) return;
   const dict = I18N[lang];
-  const b = BR[secOf(p)] || 'Other';
-  const rb = root(b);
+  const rb = root(BR[secOf(p)] || 'Other');
   openModal(`
-    <p class="sec-kicker" style="color:${COL[rb]}">${esc(dict.branch_map[rb] || b)} · ${p.rel === 'core' ? dict.modal_core : dict.modal_adj}</p>
+    <p class="sec-kicker" style="color:${COL[rb]}">${esc(dict.branch_map[rb] || rb)} · ${p.rel === 'core' ? dict.modal_core : dict.modal_adj}</p>
     <h3>${esc(p.short)}</h3>
     <p class="t">${esc(p.title)}</p>
     <dl>
@@ -319,81 +373,71 @@ function openPaper(p) {
 /* ==========================================================================
    INTERACTIVE AGENT LOOP HINTS
    ========================================================================== */
+function updateLoopHint() {
+  $('#loopHint').textContent = I18N[lang].loop_stages[activeStage] || '';
+}
 $$('#loopStrip .loop-pill').forEach(pill => {
-  const show = () => {
-    $$('#loopStrip .loop-pill').forEach(x => x.classList.remove('active'));
-    pill.classList.add('active');
-    const k = pill.dataset.stage;
-    $('#loopHint').textContent = I18N[lang].loop_stages[k] || '';
+  const activate = () => {
+    activeStage = pill.dataset.stage;
+    $$('#loopStrip .loop-pill').forEach(x => x.classList.toggle('active', x === pill));
+    updateLoopHint();
   };
-  pill.addEventListener('mouseenter', show);
-  pill.addEventListener('click', show);
+  pill.addEventListener('mouseenter', activate);
+  pill.addEventListener('click', activate);
 });
 
 /* ==========================================================================
-   RENDERERS
+   STRUCTURED PROSE RENDERERS (PAIRED WITH FIGURES)
    ========================================================================== */
-function renderClaims() {
-  const g = $('#claimsGrid');
+function renderLevels() {
+  const g = $('#levelGrid');
   g.innerHTML = '';
-  I18N[lang].claims.forEach(c => {
-    const card = el('article', 'claim-card', `
-      <div class="claim-top">
-        <span class="claim-num">CLAIM ${c.n}</span>
-        <span class="claim-chip">${esc(c.chip)}</span>
-      </div>
-      <h3>${esc(c.title)}</h3>
-      <p>${esc(c.desc)}</p>
-    `);
-    card.style.setProperty('--cc', c.color);
-    g.appendChild(card);
+  I18N[lang].levels.forEach(lv => {
+    const d = el('div', 'level-item', `<span class="lv-badge">${esc(lv.code)}</span><h4>${esc(lv.title)}</h4><p>${esc(lv.desc)}</p>`);
+    d.style.setProperty('--lc', lv.color);
+    g.appendChild(d);
   });
 }
 
-let allExpanded = false;
-function renderReadingList() {
-  const R = $('#rlist');
-  R.innerHTML = '';
-  const core = P.filter(p => p.rel === 'core' && p.leaf);
-  const vt = p => {
-    let v = (p.venue || '').trim(), yy = p.date.slice(2, 4);
-    if (v) { v = v.replace(/\s*20(\d\d)$/, "'$1"); if (!v.includes("'")) v += "'" + yy; return v; }
-    return "arXiv'" + yy;
-  };
-  let bi = 0;
-  for (const [br, subs] of Object.entries(TAX)) {
-    bi++;
-    const bn = br.split(' (')[0];
-    const det = el('details', 'rl-branch');
-    if (bi === 1 || allExpanded) det.open = true;
-    const cnt = core.filter(p => Object.values(subs).some(l => p.leaf in l)).length;
-    det.appendChild(el('summary', '', `<span>${bi}. ${esc(bn)}</span><small>${cnt} ${I18N[lang].works_unit}</small>`));
-    let si = 0;
-    for (const [sub, leaves] of Object.entries(subs)) {
-      si++;
-      det.appendChild(el('h3', 'rl-sub', `${bi}.${si} ${esc(sub.split(' (')[0])}`));
-      for (const [leaf, desc] of Object.entries(leaves)) {
-        const ps = core.filter(p => p.leaf === leaf).sort((a, b) => a.date.localeCompare(b.date));
-        if (!ps.length) continue;
-        det.appendChild(el('h4', 'rl-leaf', esc(leaf)));
-        det.appendChild(el('p', 'rl-desc', esc(desc.charAt(0).toUpperCase() + desc.slice(1)) + '.'));
-        const ul = el('ul', 'rl-list');
-        ps.forEach(p => {
-          const li = el('li', '', `<b>${esc(p.name || p.short)}</b> <code>${esc(vt(p))}</code> — ${esc((p.desc || p.one || '').replace(/\.$/, ''))}. <a href="https://arxiv.org/abs/${p.arxiv}" target="_blank" rel="noopener">[paper]</a>${p.code ? ` <a href="${esc(p.code)}" target="_blank" rel="noopener">[code]</a>` : ''}`);
-          ul.appendChild(li);
-        });
-        det.appendChild(ul);
-      }
-    }
-    R.appendChild(det);
-  }
+function renderPillars() {
+  const g = $('#pillarGrid');
+  g.innerHTML = '';
+  I18N[lang].pillars.forEach(p => {
+    const d = el('div', 'pillar-item', `<b>${esc(p.name)}</b><span>${esc(p.desc)}</span>`);
+    d.style.setProperty('--pc', p.color);
+    g.appendChild(d);
+  });
 }
 
-$('#toggleAllRl').onclick = () => {
-  allExpanded = !allExpanded;
-  $$('#rlist details').forEach(d => { d.open = allExpanded; });
-  $('#toggleAllRl').textContent = allExpanded ? I18N[lang].btn_collapse_all : I18N[lang].btn_expand_all;
-};
+function renderNotes(sel, items) {
+  const g = $(sel);
+  g.innerHTML = '';
+  items.forEach(n => {
+    g.appendChild(el('div', 'note-box', `<span class="nb-tag">${esc(n.tag)}</span><h4>${esc(n.title)}</h4><p>${esc(n.desc)}</p>`));
+  });
+}
+
+function renderFindings() {
+  const renderList = (sel, arr) => {
+    const box = $(sel);
+    box.innerHTML = '';
+    arr.forEach(f => {
+      const card = el('article', 'finding-card', `
+        <div class="fc-head">
+          <span class="fc-num">FINDING ${f.n}</span>
+          <span class="fc-chip">${esc(f.chip)}</span>
+        </div>
+        <h3>${esc(f.title)}</h3>
+        <p>${esc(f.desc)}</p>
+        <div class="fc-ev">${esc(f.ev)}</div>
+      `);
+      card.style.setProperty('--fc', f.color);
+      box.appendChild(card);
+    });
+  };
+  renderList('#findingsLeft', I18N[lang].findings_left);
+  renderList('#findingsRight', I18N[lang].findings_right);
+}
 
 /* Paper Explorer */
 const BRANCHES = ['Acquire','Localize','Persist','Verify','Cite','Build','Evaluate','Apply'];
@@ -405,7 +449,7 @@ function populateBranchSelect() {
   sel.value = cur;
 }
 
-let shown = 20;
+let shown = 15;
 function getRows() {
   const q = $('#q').value.trim().toLowerCase(), rel = $('#relSel').value, sec = $('#secSel').value, mod = $('#modSel').value, tr = $('#trainSel').value;
   let r = P.filter(p => (rel === 'all' || p.rel === rel) && (!sec || root(BR[secOf(p)] || '') === sec) && (!mod || (p.mod || []).includes(mod)) && (!tr || p.train === tr));
@@ -437,8 +481,8 @@ function renderExplorer() {
   $('#moreBtn').style.display = r.length > shown ? 'block' : 'none';
 }
 
-['#q','#relSel','#secSel','#modSel','#trainSel','#sortSel'].forEach(s => $(s).addEventListener('input', () => { shown = 20; renderExplorer(); }));
-$('#moreBtn').onclick = () => { shown += 30; renderExplorer(); };
+['#q','#relSel','#secSel','#modSel','#trainSel','#sortSel'].forEach(s => $(s).addEventListener('input', () => { shown = 15; renderExplorer(); }));
+$('#moreBtn').onclick = () => { shown += 25; renderExplorer(); };
 
 /* Leaderboard */
 let sk = 'date', sd = -1;
@@ -464,39 +508,6 @@ function renderLeaderboard() {
   });
 }
 
-/* 10 Empirical Takeaways */
-function renderLessons() {
-  const list = $('#lessonList');
-  list.innerHTML = '';
-  I18N[lang].lessons.forEach(l => {
-    list.appendChild(el('li', '', `<b>${esc(l[0])}</b><p>${esc(l[1])}</p><small>${esc(l[2])}</small>`));
-  });
-}
-
-/* Gallery */
-function renderGallery() {
-  const g = $('#gallery');
-  g.innerHTML = '';
-  I18N[lang].gallery.forEach(f => {
-    const img = `assets/fig/${f[0]}.png`;
-    const d = el('div', 'gi', `
-      <div class="gi-img-wrap"><img src="${img}" alt="${esc(f[1])}" loading="lazy"/></div>
-      <div class="gi-meta"><span>${esc(f[1])}</span><a href="${img}" download="${f[0]}.png" onclick="event.stopPropagation()">PNG ↓</a></div>
-    `);
-    d.onclick = () => openFigure(img, `<b>${esc(f[1])}</b>`);
-    g.appendChild(d);
-  });
-}
-
-/* Mascots */
-function renderMascots() {
-  const m = $('#mascots');
-  m.innerHTML = '';
-  I18N[lang].mascots.forEach(x => {
-    m.appendChild(el('figure', '', `<img src="assets/mascot/lumi_${x[0]}.png" alt="Lumi ${esc(x[1])}" loading="lazy"/><figcaption><b>${esc(x[1])}</b> · ${esc(x[2])}</figcaption>`));
-  });
-}
-
 /* ==========================================================================
    APPLY LANGUAGE
    ========================================================================== */
@@ -507,35 +518,28 @@ function applyLang(l) {
   $$('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
 
   const dict = I18N[l];
-  $$('[data-i18n]').forEach(node => {
-    const k = node.dataset.i18n;
-    if (dict[k] !== undefined) node.textContent = dict[k];
-  });
-  $$('[data-i18n-html]').forEach(node => {
-    const k = node.dataset.i18nHtml;
-    if (dict[k] !== undefined) node.innerHTML = dict[k];
-  });
-  $$('[data-i18n-placeholder]').forEach(node => {
-    const k = node.dataset.i18nPlaceholder;
-    if (dict[k] !== undefined) node.placeholder = dict[k];
-  });
+  $$('[data-i18n]').forEach(node => { const k = node.dataset.i18n; if (dict[k] !== undefined) node.textContent = dict[k]; });
+  $$('[data-i18n-html]').forEach(node => { const k = node.dataset.i18nHtml; if (dict[k] !== undefined) node.innerHTML = dict[k]; });
+  $$('[data-i18n-placeholder]').forEach(node => { const k = node.dataset.i18nPlaceholder; if (dict[k] !== undefined) node.placeholder = dict[k]; });
 
-  $('#toggleAllRl').textContent = allExpanded ? dict.btn_collapse_all : dict.btn_expand_all;
+  updateLoopHint();
+  renderLevels();
+  renderPillars();
+  renderNotes('#archNotes', dict.arch_notes);
+  renderNotes('#paraNotes', dict.para_notes);
+  renderNotes('#treeNotes', dict.tree_notes);
+  renderNotes('#benchNotes', dict.bench_notes);
+  renderFindings();
   populateBranchSelect();
-  renderClaims();
-  renderReadingList();
   renderExplorer();
   renderLeaderboard();
-  renderLessons();
-  renderGallery();
-  renderMascots();
 }
 
 $$('.lang-switch button').forEach(b => b.onclick = () => applyLang(b.dataset.lang));
 applyLang(lang);
 
 /* ==========================================================================
-   BIBTEX COPY, COUNTERS, SCROLL REVEAL & PROGRESS BAR
+   BIBTEX, COUNTERS, SCROLL REVEAL & PROGRESS BAR
    ========================================================================== */
 $('#copyBib').onclick = () => {
   navigator.clipboard.writeText($('#bib').textContent);
@@ -543,13 +547,12 @@ $('#copyBib').onclick = () => {
   setTimeout(() => { $('#copyBib').textContent = I18N[lang].btn_copy; }, 1600);
 };
 
-/* Animated counters */
 const counterIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   counterIO.unobserve(e.target);
   const t = e.target, n = +t.dataset.count, st = performance.now();
   const step = now => {
-    const k = Math.min(1, (now - st) / 950);
+    const k = Math.min(1, (now - st) / 900);
     t.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
     if (k < 1) requestAnimationFrame(step);
   };
@@ -557,13 +560,18 @@ const counterIO = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: 0.5 });
 $$('[data-count]').forEach(x => counterIO.observe(x));
 
-/* Scroll reveal */
 const revealIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
-}), { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+}), { threshold: 0, rootMargin: '120px 0px 120px 0px' });
 $$('.reveal').forEach(x => revealIO.observe(x));
+const revealVisible = () => $$('.reveal:not(.in)').forEach(x => {
+  const r = x.getBoundingClientRect();
+  if (r.top < window.innerHeight + 120 && r.bottom > -120) { x.classList.add('in'); revealIO.unobserve(x); }
+});
+window.addEventListener('hashchange', () => setTimeout(revealVisible, 50));
+window.addEventListener('scroll', revealVisible, { passive: true });
+revealVisible();
 
-/* Scroll progress + active nav link */
 const navLinks = $$('#mainNav a[href^="#"]');
 const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
 window.addEventListener('scroll', () => {
