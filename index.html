@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Seeing to Search, Searching to See — A Survey of Multimodal Agentic Search</title>
+<meta name="description" content="A survey and living paper list of multimodal agentic search: MLLM agents that perceive, seek, verify and cite visual evidence."/>
+<link rel="icon" href="assets/logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="Lumi emblem"/><span>Seeing to Search</span></a>
+  <nav>
+    <a href="#overview">Overview</a><a href="#framework">Architecture</a><a href="#taxonomy">Taxonomy</a>
+    <a href="#reading">Reading list</a><a href="#papers">Explorer</a><a href="#results">Results</a><a href="#lessons">Findings</a><a href="#figures">Figures</a><a href="survey_guide.html">Guide</a><a href="#lumi">Lumi</a><a href="#cite">Cite</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- TITLE -->
+<section class="title">
+  <div class="title-text">
+    <p class="venue">Survey · November 2026</p>
+    <h1>Seeing to Search, Searching to See</h1>
+    <p class="subtitle">A Survey of Multimodal Agentic Search</p>
+    <p class="authors">Ming Dai</p>
+    <div class="links">
+      <a class="pill dark" href="paper/multimodal-agentic-search.pdf">📄 Paper (PDF)</a>
+      <a class="pill" href="survey_guide.html">📖 Interactive Guide (EN/中文)</a>
+      <a class="pill" href="https://github.com/Dmmm1997/awesome-mmsearch">GitHub paper list</a>
+      <a class="pill" href="#papers">Browse papers</a>
+      <a class="pill" href="#cite">BibTeX</a>
+    </div>
+  </div>
+  <figure class="title-mascot"><img src="assets/mascot/lumi_explorer.png" alt="Lumi the owl exploring with a magnifier"/></figure>
+</section>
+
+
+
+<!-- ABSTRACT / OVERVIEW -->
+<section id="overview" class="block">
+  <h2>Abstract</h2>
+  <p class="abstract">Many questions can only be answered by looking: where a photo was taken, whether a chart supports a claim, what changed between two frames. <em>Multimodal agentic search</em> agents answer them by alternating perception and retrieval over many steps, cropping the region that matters, searching with it, checking what comes back, and citing the image that settles the answer. The field has grown from prompted tool pipelines over entity-lookup VQA into reinforcement-trained agents that browse the open web, navigate long videos and document collections, and write evidence-citing reports. This survey reviews more than two hundred such systems, benchmarks and analyses released through November 2026. We formalize the task as a decide–look–search–verify–deliver loop over an evidence memory, grade systems by search autonomy (from single retrieval, L0, to stateful research, L3), and organize the field by where capability comes from: what the runtime <b>harness</b> supplies, what <b>data</b> and <b>training</b> build into the weights, how <b>evaluation</b> certifies the result, and what <b>applications</b> demand. Reading within-paper controlled comparisons rather than leaderboards, we argue five points. The harness sets the ceiling and training decides how close a policy gets: with weights fixed, harness changes move accuracy by 4 to 75 points, whereas outcome-only RL over a strong supervised start moves it by −2.5 to +3.4, so reported numbers describe model–harness pairs. Task structure matters more than the RL algorithm: supervised data instill visual search behavior, reinforcement learning mostly calibrates it, and median controlled gains from data construction are several times those from optimizer swaps. Task difficulty is a property of the task, the policy and the searchable world together, so training worlds must grow with their tasks. Most agents use vision once to name an entity and then reason in text, a <em>look-once-then-read</em> pattern sustained jointly by shortcut-solvable tasks, answer-only rewards and harness defaults; lookup suites such as MMSearch are near saturation while open agents still trail humans on visual-native browsing. Behind all of these lies an <em>evidence-credit problem</em>: data, rewards and benchmarks credit the final answer but rarely the visual evidence that should support it. We close with testable open problems aimed at agents whose answers are verifiably grounded in what they see.</p>
+  <figure class="fig"><img src="assets/fig/fig0_cover.png" alt="Stages of multimodal agentic search"/><figcaption>The stages of multimodal agentic search, from retrieving once with a fixed query to agents whose answers are grounded in the visual evidence they cite.</figcaption></figure>
+  <figure class="fig"><img src="assets/fig/fig1_overview.png" alt="Overview"/><figcaption><b>Figure 1.</b> Capability is <em>built</em> into the model through data and training and <em>harnessed</em> through the runtime system; evaluation measures it and applications instantiate it.</figcaption></figure>
+</section>
+
+<section id="framework" class="block">
+  <h2>Architecture and paradigms</h2>
+  <figure class="fig"><img src="assets/fig/fig_arch.png" alt="Unified architecture"/><figcaption><b>Figure 3.</b> Unified architecture: the agent loop at inference and the pipeline that produces the policy.</figcaption></figure>
+  <figure class="fig"><img src="assets/fig/fig_paradigms.png" alt="Control-flow paradigms"/><figcaption><b>Figure 5.</b> Control-flow paradigms, ordered from fixed to adaptive.</figcaption></figure>
+</section>
+
+<!-- TAXONOMY -->
+<section id="taxonomy" class="block">
+  <h2>Taxonomy</h2>
+  <figure class="fig"><img src="assets/fig/fig_tree.png" alt="Evolutionary tree"/><figcaption><b>Figure 2.</b> Evolutionary tree of multimodal agentic search.</figcaption></figure>
+  <figure class="fig"><img src="assets/fig/fig_taxmap.png" alt="Taxonomy"/><figcaption><b>Figure 4.</b> Taxonomy of multimodal agentic search by perspective and topic.</figcaption></figure>
+</section>
+
+<!-- READING LIST -->
+<section id="reading" class="block">
+  <h2>Reading list</h2>
+  <p class="lead">Representative works grouped by perspective and topic, mirroring the taxonomy. Each work appears once, under its primary contribution.</p>
+  <div id="rlist"></div>
+</section>
+
+<!-- PAPERS -->
+<section id="papers" class="block">
+  <h2>Paper explorer</h2>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search by name, title or idea (e.g. crop, video, reward, BrowseComp)…"/>
+    <div class="row">
+      <select id="relSel"><option value="core">Core works</option><option value="adjacent">Related works</option><option value="all">All (622)</option></select>
+      <select id="secSel"><option value="">All branches</option></select>
+      <select id="modSel"><option value="">Any modality</option><option>image</option><option>video</option><option>document</option><option>chart</option><option>screenshot</option><option>audio</option><option>omni</option></select>
+      <select id="trainSel"><option value="">Any training</option><option value="prompt">Training-free</option><option value="sft">SFT</option><option value="rl">RL</option><option value="sft+rl">SFT+RL</option><option value="merge">Merging</option><option value="n/a">Benchmark / analysis</option></select>
+      <select id="sortSel"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A–Z</option></select>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <table class="plist" id="plist"><thead><tr><th>Date</th><th>Work</th><th>Key idea</th><th>Branch</th><th>Lvl</th><th>Train</th><th></th></tr></thead><tbody></tbody></table>
+  <button class="pill more" id="moreBtn">Show more</button>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="block">
+  <h2>Reported results of open agents</h2>
+  <p class="lead">Scores as reported in each paper. Harnesses, budgets, judges and search engines differ, so this is not a controlled comparison (Paper §8.3). Click a header to sort. The best value per column is underlined.</p>
+  <div class="tablewrap"><table id="lb"></table></div>
+  <figure class="fig"><img src="assets/fig/fig_bench.png" alt="Benchmark genealogy"/><figcaption><b>Benchmark genealogy.</b> The focus shifts from finding a fact to certifying that vision was needed and that claims are grounded.</figcaption></figure>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons" class="block">
+  <h2>Findings</h2>
+  <figure class="fig"><img src="assets/fig/fig_saturation.png" alt="Benchmark saturation"/><figcaption>Best reported open-agent scores on first- and second-generation benchmarks.</figcaption></figure>
+  <figure class="fig"><img src="assets/fig/fig_leverage.png" alt="Leverage hierarchy"/><figcaption>Within-paper controlled gains grouped by the layer of the intervention.</figcaption></figure>
+</section>
+
+<!-- FIGURES -->
+<section id="figures" class="block">
+  <h2>Figures</h2>
+  <p class="lead">Click any figure to inspect full size or download a high-resolution PNG.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- LUMI -->
+<section id="lumi" class="block">
+  <h2>Meet Lumi</h2>
+  <p class="lead">Lumi is the project's owl. One eye is a magnifier (<em>search</em>) and the other a camera aperture (<em>perception</em>). Lumi appears throughout the project in poses that mirror the stages of multimodal agentic search.</p>
+  <div class="mascots" id="mascots"></div>
+</section>
+
+<!-- CITE -->
+<section id="cite" class="block">
+  <h2>Citation</h2>
+<pre id="bib">@article{dai2026mmsearch,
+  title   = {Seeing to Search, Searching to See: A Survey of Multimodal Agentic Search},
+  author  = {Dai, Ming},
+  journal = {Technical Report},
+  year    = {2026}
+}</pre>
+  <button class="pill" id="copyBib">Copy BibTeX</button>
+</section>
+</main>
+
+<footer>
+  <img src="assets/mascot/lumi_wave.png" alt=""/>
+  <p>Seeing to Search, Searching to See · Ming Dai · Updated 2026-12</p>
+  <p class="dim">Paper list and data CC BY 4.0. Reported numbers are quoted from the original papers.</p>
+</footer>
+
+<div class="modal" id="modal"><div class="card"><button class="x" id="modalX" aria-label="close">×</button><div id="modalBody"></div></div></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/leaderboard.js"></script>
+<script src="assets/taxonomy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
