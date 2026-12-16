@@ -7,6 +7,7 @@
 **Ming Dai**
 
 [![Paper](https://img.shields.io/badge/📄_Paper-PDF-1F3A5F?style=flat-square)](Multimodal_Agentic_Search_Survey.pdf)
+[![SSRN](https://img.shields.io/badge/DOI-10.2139%2Fssrn.7776138-0066CC?style=flat-square)](https://doi.org/10.2139/ssrn.7776138)
 [![Project Page](https://img.shields.io/badge/🌐_Project_Page-Website-2D6CB5?style=flat-square)](https://dmmm1997.github.io/awesome-mmsearch/)
 [![Interactive Guide](https://img.shields.io/badge/📖_Interactive_Guide-EN%2F中文-7B5CC4?style=flat-square)](https://dmmm1997.github.io/awesome-mmsearch/survey_guide.html)
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
@@ -18,6 +19,7 @@ This repository accompanies our survey on **multimodal agentic search**, in whic
 
 ## 📢 News
 
+- **2026.12**: The survey is now available on [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7776138) (DOI: [`10.2139/ssrn.7776138`](https://doi.org/10.2139/ssrn.7776138)).
 - **2026.12**: We release the survey and the curated paper list.
 
 ## 📑 Contents
@@ -406,9 +408,11 @@ If you find this survey or repository useful, please cite:
 
 ```bibtex
 @article{dai2026mmsearch,
-  title  = {Seeing to Search, Searching to See: A Survey of Multimodal Agentic Search},
-  author = {Dai, Ming},
-  year   = {2026},
-  url    = {https://github.com/Dmmm1997/awesome-mmsearch}
+  title   = {Seeing to Search, Searching to See: A Survey of Multimodal Agentic Search},
+  author  = {Dai, Ming},
+  journal = {SSRN Electronic Journal},
+  year    = {2026},
+  doi     = {10.2139/ssrn.7776138},
+  url     = {https://doi.org/10.2139/ssrn.7776138}
 }
 ```
