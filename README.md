@@ -410,7 +410,7 @@ If you find this survey or repository useful, please cite:
 @article{dai2026mmsearch,
   title   = {Seeing to Search, Searching to See: A Survey of Multimodal Agentic Search},
   author  = {Dai, Ming},
-  journal = {SSRN Electronic Journal},
+  journal = {Available at SSRN 7776138},
   year    = {2026},
   doi     = {10.2139/ssrn.7776138},
   url     = {https://doi.org/10.2139/ssrn.7776138}
