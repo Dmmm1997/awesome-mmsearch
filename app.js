@@ -32,7 +32,7 @@ const I18N = {
       verify: 'Verify — cross-check new observations against addressable visual memory and reject shortcuts or conflicting claims.',
       deliver: 'Deliver — synthesize answers, illustrated reports, or generated visuals with verifiable visual citations.'
     },
-    btn_paper: 'Read Paper (PDF)', btn_guide: 'Interactive Guide', btn_github: 'GitHub List',
+    btn_paper: 'Read Paper (PDF)', btn_ssrn: 'SSRN / DOI', btn_guide: 'Interactive Guide', btn_github: 'GitHub List',
     btn_explore: 'Paper Explorer', btn_cite: 'BibTeX',
     fb_bottleneck: 'ROOT BOTTLENECK', fb_credit: 'Evidence Credit',
     stat_core: 'Core Surveyed Works', stat_total: 'Indexed Papers', stat_lenses: 'Capability Lenses',
@@ -167,7 +167,7 @@ const I18N = {
       verify: '验证（Verify）——结合可寻址视觉证据记忆交叉核验新观察，排除文本捷径与冲突信息。',
       deliver: '交付（Deliver）——综合多源证据输出精准回答、带图溯源研究报告或视觉生成结果。'
     },
-    btn_paper: '阅读论文 (PDF)', btn_guide: '双语交互导读', btn_github: 'GitHub 列表',
+    btn_paper: '阅读论文 (PDF)', btn_ssrn: 'SSRN / DOI', btn_guide: '双语交互导读', btn_github: 'GitHub 列表',
     btn_explore: '文献浏览器', btn_cite: '引用 BibTeX',
     fb_bottleneck: '核心瓶颈', fb_credit: '视觉证据归因',
     stat_core: '核心分类论文', stat_total: '文献库总收录', stat_lenses: '五大能力视角',

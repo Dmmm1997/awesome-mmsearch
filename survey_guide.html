@@ -711,8 +711,10 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 24px 44px; display: fl
       <pre class="bib" id="bibText">@article{dai2026mmsearch,
   title   = {Seeing to Search, Searching to See: A Survey of Multimodal Agentic Search},
   author  = {Dai, Ming},
-  journal = {Technical Report},
-  year    = {2026}
+  journal = {SSRN Electronic Journal},
+  year    = {2026},
+  doi     = {10.2139/ssrn.7776138},
+  url     = {https://doi.org/10.2139/ssrn.7776138}
 }</pre>
       <div class="res-card" id="resCard"></div>
     </div>
@@ -759,11 +761,11 @@ const UI = {
     pageTitle: 'Seeing to Search, Searching to See — A Survey of Multimodal Agentic Search',
     nav: [['#framework','Taxonomy'],['#chapters','Sections'],['#findings','Findings'],['#cite','Citation']],
     explorerBtn: 'Papers (622)',
-    heroMeta: 'Survey · Technical Report · 2023 – Nov 2026',
+    heroMeta: 'Survey · SSRN Preprint (DOI: 10.2139/ssrn.7776138) · 2023 – Nov 2026',
     heroSub: 'A Survey of Multimodal Agentic Search',
     heroAuthorNote: '· 5 perspectives · Synthesis grounded in within-paper controlled ablations',
     heroAbstract: 'Many questions can only be answered by looking: where a photo was taken, whether a chart supports a claim, or what changed between two frames. Captioning an image once and handing text to a search agent discards those cues. We survey <strong>multimodal agentic search</strong>—MLLM agents that alternate active perception, web retrieval, verification, and provenance-grounded synthesis over many turns. We organize the field by where capability comes from: runtime <strong>harness (§3)</strong>, <strong>data (§4)</strong>, <strong>training (§5)</strong>, <strong>evaluation (§6)</strong>, and <strong>applications (§7)</strong>.',
-    btnPdf: 'Paper (PDF)', btnGithub: 'GitHub', btnExplorer: 'Paper Explorer', btnBib: 'BibTeX',
+    btnPdf: 'Paper (PDF)', btnSsrn: 'SSRN / DOI', btnGithub: 'GitHub', btnExplorer: 'Paper Explorer', btnBib: 'BibTeX',
     viewFig1: 'View Figure 1 ↗',
     fig1Cap: 'Figure 1 — Overview: a multimodal search agent cycles Look, Search, Check, and Answer around image memory M_t, combining learned capability (§4–§5) with system harness engineering (§3).',
     theses: [
@@ -911,11 +913,11 @@ const UI = {
     pageTitle: 'Seeing to Search, Searching to See — 多模态 Agentic Search 综述',
     nav: [['#framework','分类与框架'],['#chapters','章节拆解'],['#findings','规律与开放问题'],['#cite','引用与资源']],
     explorerBtn: '论文检索库 (622)',
-    heroMeta: 'Survey · Technical Report · 2023 – 2026.11',
+    heroMeta: '综述 · SSRN Preprint (DOI: 10.2139/ssrn.7776138) · 2023 – 2026.11',
     heroSub: '多模态 Agentic Search 综述 · A Survey of Multimodal Agentic Search',
     heroAuthorNote: '· 5 大视角分类 · 全部结论基于同论文受控消融',
     heroAbstract: '许多真实信息需求必须直接“看像素”才能求解：判断照片拍摄地、核对图表数值是否支撑论断、或定位视频中变化发生的瞬间。把图像转成一次文本描述再交给文本搜索 Agent，会丢掉最关键的视觉线索。本综述系统梳理<strong>多模态 Agentic Search</strong>——即由 MLLM 策略驱动，在多轮交互中交替执行主动感知、开放检索、多源核验与视觉溯源作答的系统，并按能力来源组织为<strong>框架设计（§3）</strong>、<strong>数据构造（§4）</strong>、<strong>训练范式（§5）</strong>、<strong>评测与可信（§6）</strong>与<strong>应用领域（§7）</strong>五大视角。',
-    btnPdf: '论文 PDF', btnGithub: 'GitHub', btnExplorer: '论文库', btnBib: 'BibTeX',
+    btnPdf: '论文 PDF', btnSsrn: 'SSRN / DOI', btnGithub: 'GitHub', btnExplorer: '论文库', btnBib: 'BibTeX',
     viewFig1: '查看 Figure 1 ↗',
     fig1Cap: 'Figure 1 — 全文总览：围绕可寻址图像记忆 M_t 的 Look / Search / Check / Answer 闭环，由左侧练进权重的能力（§4–§5）与右侧工程化的框架（§3）共同构成。',
     theses: [
@@ -2123,6 +2125,7 @@ function renderChrome() {
     <div><h4>${t.resTitle}</h4><p>${t.resDesc}</p></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       <button class="act-btn primary" id="copyBib">${t.copyBib}</button>
+      <a class="act-btn" href="https://doi.org/10.2139/ssrn.7776138" target="_blank" rel="noopener">${t.btnSsrn}</a>
       <a class="act-btn" href="index.html">${t.enHomeBtn}</a>
       <a class="act-btn" href="paper/multimodal-agentic-search.pdf">${t.dlPdfBtn}</a>
     </div>`;
@@ -2147,6 +2150,7 @@ function renderHero() {
         <p class="hero-abstract">${t.heroAbstract}</p>
         <div class="hero-actions">
           <a class="act-btn primary" href="paper/multimodal-agentic-search.pdf">${t.btnPdf}</a>
+          <a class="act-btn" href="https://doi.org/10.2139/ssrn.7776138" target="_blank" rel="noopener">${t.btnSsrn}</a>
           <a class="act-btn" href="https://github.com/Dmmm1997/awesome-mmsearch" target="_blank" rel="noopener">${t.btnGithub}</a>
           <a class="act-btn" href="index.html#papers">${t.btnExplorer}</a>
           <a class="act-btn" href="#cite">${t.btnBib}</a>
